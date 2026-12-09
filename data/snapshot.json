@@ -4,52 +4,52 @@
     {
       "slug": "alif-bank",
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.348Z",
+      "updatedAt": "2026-12-09T20:07:23.484Z",
       "usdBuy": 9.2,
       "usdSell": 9.3,
-      "rubBuy": 0.1109,
-      "rubSell": 0.1131,
+      "rubBuy": 0.1121,
+      "rubSell": 0.1143,
       "eurBuy": 10.05,
       "eurSell": 10.25
     },
     {
       "slug": "orienbank",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.142Z",
-      "usdBuy": 9.23,
-      "usdSell": 9.34,
-      "rubBuy": 0.111,
-      "rubSell": 0.116,
+      "updatedAt": "2026-12-09T20:07:21.546Z",
+      "usdBuy": 9.22,
+      "usdSell": 9.33,
+      "rubBuy": 0.11,
+      "rubSell": 0.115,
       "eurBuy": 10.1,
       "eurSell": 10.35
     },
     {
       "slug": "amonatbank",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.144Z",
-      "usdBuy": 9.23,
-      "usdSell": 9.33,
-      "rubBuy": 0.1113,
-      "rubSell": 0.1133,
-      "eurBuy": 10.05,
+      "updatedAt": "2026-12-09T20:07:21.529Z",
+      "usdBuy": 9.22,
+      "usdSell": 9.32,
+      "rubBuy": 0.1109,
+      "rubSell": 0.113,
+      "eurBuy": 10,
       "eurSell": 10.2
     },
     {
       "slug": "eskhata-bank",
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:22:10.145Z",
+      "updatedAt": "2026-12-09T20:08:03.698Z",
       "usdBuy": 9.21,
       "usdSell": 9.31,
-      "rubBuy": 0.1109,
-      "rubSell": 0.1129,
+      "rubBuy": 0.1121,
+      "rubSell": 0.1141,
       "eurBuy": 9.96,
       "eurSell": 10.15
     },
     {
       "slug": "spitamen-bank",
       "sourceLabel": "Сайт банка (spitamenbank.tj)",
-      "updatedAt": "2026-12-09T03:23:30.422Z",
-      "usdBuy": 9.23,
+      "updatedAt": "2026-12-09T20:08:05.869Z",
+      "usdBuy": 9.25,
       "usdSell": 9.31,
       "rubBuy": 0.104,
       "rubSell": 0.111,
@@ -59,40 +59,40 @@
     {
       "slug": "dushanbe-city-bank",
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.973Z",
+      "updatedAt": "2026-12-09T20:07:25.108Z",
       "usdBuy": 9.21,
       "usdSell": 9.31,
-      "rubBuy": 0.1111,
-      "rubSell": 0.1133,
+      "rubBuy": 0.1112,
+      "rubSell": 0.1134,
       "eurBuy": 9.93,
       "eurSell": 10.12
     },
     {
       "slug": "imon-international",
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.141Z",
+      "updatedAt": "2026-12-09T20:07:34.571Z",
       "usdBuy": 9.22,
       "usdSell": 9.3,
-      "rubBuy": 0.1109,
-      "rubSell": 0.1131,
+      "rubBuy": 0.1121,
+      "rubSell": 0.1137,
       "eurBuy": 9.9,
       "eurSell": 10.1
     },
     {
       "slug": "humo",
       "sourceLabel": "Сайт банка (humo.tj)",
-      "updatedAt": "2026-12-09T03:23:29.274Z",
+      "updatedAt": "2026-12-09T20:08:04.657Z",
       "usdBuy": 9.2,
       "usdSell": 9.3,
-      "rubBuy": 0.1109,
-      "rubSell": 0.112,
-      "eurBuy": 10.02,
-      "eurSell": 10.12
+      "rubBuy": 0.1121,
+      "rubSell": 0.1132,
+      "eurBuy": 10.05,
+      "eurSell": 10.15
     },
     {
       "slug": "arvand",
       "sourceLabel": "Сайт банка (arvand.tj)",
-      "updatedAt": "2026-12-09T03:22:10.153Z",
+      "updatedAt": "2026-12-09T20:07:17.993Z",
       "usdBuy": 9.18,
       "usdSell": 9.27,
       "rubBuy": 0.1089,
@@ -103,86 +103,86 @@
     {
       "slug": "tawhidbank",
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.440Z",
+      "updatedAt": "2026-12-09T20:07:35.655Z",
       "usdBuy": 9.24,
       "usdSell": 9.3,
-      "rubBuy": 0.1109,
-      "rubSell": 0.1131,
+      "rubBuy": 0.1121,
+      "rubSell": 0.1143,
       "eurBuy": 10,
       "eurSell": 10.14
     },
     {
       "slug": "mbt",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.156Z",
-      "usdBuy": 9.21,
-      "usdSell": 9.31,
-      "rubBuy": 0.1103,
-      "rubSell": 0.1125,
-      "eurBuy": 9.95,
-      "eurSell": 10.15
+      "updatedAt": "2026-12-09T20:07:21.564Z",
+      "usdBuy": 9.2,
+      "usdSell": 9.3,
+      "rubBuy": 0.11,
+      "rubSell": 0.1122,
+      "eurBuy": 9.93,
+      "eurSell": 10.13
     },
     {
       "slug": "ikb-tajikistan",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.157Z",
-      "usdBuy": 9.23,
-      "usdSell": 9.33,
+      "updatedAt": "2026-12-09T20:07:21.567Z",
+      "usdBuy": 9.2,
+      "usdSell": 9.3,
       "rubBuy": 0.1,
       "rubSell": 0.109,
-      "eurBuy": 9.81,
-      "eurSell": 10.11
+      "eurBuy": 9.78,
+      "eurSell": 10.08
     },
     {
       "slug": "aktiv-bank",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.159Z",
-      "usdBuy": 9.25,
-      "usdSell": 9.35,
-      "rubBuy": 0.1119,
-      "rubSell": 0.1141,
-      "eurBuy": 9.97,
-      "eurSell": 10.17
+      "updatedAt": "2026-12-09T20:07:21.580Z",
+      "usdBuy": 9.24,
+      "usdSell": 9.32,
+      "rubBuy": 0.1108,
+      "rubSell": 0.113,
+      "eurBuy": 9.98,
+      "eurSell": 10.18
     },
     {
       "slug": "sanoatsodirotbonk",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.160Z",
-      "usdBuy": 9.24,
+      "updatedAt": "2026-12-09T20:07:21.593Z",
+      "usdBuy": 9.23,
       "usdSell": 9.34,
-      "rubBuy": 0.1119,
-      "rubSell": 0.113,
+      "rubBuy": 0.1109,
+      "rubSell": 0.1131,
       "eurBuy": 9.5,
       "eurSell": 10.3
     },
     {
       "slug": "freedom-bank",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.162Z",
+      "updatedAt": "2026-12-09T20:07:21.810Z",
       "usdBuy": 9.2,
-      "usdSell": 9.33,
-      "rubBuy": 0.1119,
-      "rubSell": 0.1141,
-      "eurBuy": 9.96,
-      "eurSell": 10.15
+      "usdSell": 9.31,
+      "rubBuy": 0.1108,
+      "rubSell": 0.113,
+      "eurBuy": 9.97,
+      "eurSell": 10.16
     },
     {
       "slug": "vasl-bank",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.163Z",
-      "usdBuy": 9.27,
-      "usdSell": 9.33,
+      "updatedAt": "2026-12-09T20:07:21.824Z",
+      "usdBuy": 9.25,
+      "usdSell": 9.32,
       "rubBuy": 0.11,
-      "rubSell": 0.1147,
-      "eurBuy": 9.9,
+      "rubSell": 0.114,
+      "eurBuy": 9.8,
       "eurSell": 10.3
     },
     {
       "slug": "finca",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.165Z",
-      "usdBuy": 9.25,
-      "usdSell": 9.35,
+      "updatedAt": "2026-12-09T20:07:21.837Z",
+      "usdBuy": 9.23,
+      "usdSell": 9.33,
       "rubBuy": 0.11,
       "rubSell": 0.1122,
       "eurBuy": 10.05,
@@ -191,42 +191,42 @@
     {
       "slug": "matin",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.166Z",
-      "usdBuy": 9.26,
-      "usdSell": 9.34,
-      "rubBuy": 0.1113,
-      "rubSell": 0.1133,
+      "updatedAt": "2026-12-09T20:07:21.858Z",
+      "usdBuy": 9.23,
+      "usdSell": 9.31,
+      "rubBuy": 0.1109,
+      "rubSell": 0.1129,
       "eurBuy": 10,
       "eurSell": 10.2
     },
     {
       "slug": "lols-moliya",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.167Z",
-      "usdBuy": 9.26,
-      "usdSell": 9.35,
-      "rubBuy": 0.1113,
-      "rubSell": 0.1133,
+      "updatedAt": "2026-12-09T20:07:21.871Z",
+      "usdBuy": 9.23,
+      "usdSell": 9.31,
+      "rubBuy": 0.1109,
+      "rubSell": 0.1129,
       "eurBuy": 9.98,
       "eurSell": 10.18
     },
     {
       "slug": "shukr-moliya",
       "sourceLabel": "Сайт банка (shukr.tj)",
-      "updatedAt": "2026-12-09T03:23:19.992Z",
-      "usdBuy": 9.2,
+      "updatedAt": "2026-12-09T20:07:52.801Z",
+      "usdBuy": 9.21,
       "usdSell": 9.31,
-      "rubBuy": 0.0998,
-      "rubSell": 0.1054,
-      "eurBuy": 9.68,
-      "eurSell": 10.13
+      "rubBuy": 0.1009,
+      "rubSell": 0.1065,
+      "eurBuy": 9.69,
+      "eurSell": 10.14
     },
     {
       "slug": "sunduk",
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-09T03:22:10.171Z",
-      "usdBuy": 9.31,
-      "usdSell": 9.36,
+      "updatedAt": "2026-12-09T20:07:21.884Z",
+      "usdBuy": 9.25,
+      "usdSell": 9.31,
       "rubBuy": 0.11,
       "rubSell": 0.113,
       "eurBuy": 9.9,
@@ -235,7 +235,7 @@
     {
       "slug": "zudamal",
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.710Z",
+      "updatedAt": "2026-12-09T20:07:50.539Z",
       "usdBuy": 9.15,
       "usdSell": 9.25,
       "rubBuy": 0.1116,
@@ -252,7 +252,7 @@
       "buy": 9.2,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.318Z"
+      "updatedAt": "2026-12-09T20:07:23.464Z"
     },
     {
       "slug": "alif-bank",
@@ -261,7 +261,7 @@
       "buy": 9.2,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.321Z"
+      "updatedAt": "2026-12-09T20:07:23.466Z"
     },
     {
       "slug": "alif-bank",
@@ -270,7 +270,7 @@
       "buy": 9.2,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.323Z"
+      "updatedAt": "2026-12-09T20:07:23.467Z"
     },
     {
       "slug": "alif-bank",
@@ -279,16 +279,16 @@
       "buy": 9.2,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.325Z"
+      "updatedAt": "2026-12-09T20:07:23.468Z"
     },
     {
       "slug": "alif-bank",
       "currency": "USD",
       "type": "nbt",
-      "buy": 9.2876,
+      "buy": 9.2912,
       "sell": null,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.327Z"
+      "updatedAt": "2026-12-09T20:07:23.470Z"
     },
     {
       "slug": "alif-bank",
@@ -297,7 +297,7 @@
       "buy": 10.05,
       "sell": 10.25,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.329Z"
+      "updatedAt": "2026-12-09T20:07:23.471Z"
     },
     {
       "slug": "alif-bank",
@@ -306,7 +306,7 @@
       "buy": 10.05,
       "sell": 10.25,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.330Z"
+      "updatedAt": "2026-12-09T20:07:23.472Z"
     },
     {
       "slug": "alif-bank",
@@ -315,7 +315,7 @@
       "buy": 10.05,
       "sell": 10.25,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.332Z"
+      "updatedAt": "2026-12-09T20:07:23.473Z"
     },
     {
       "slug": "alif-bank",
@@ -324,43 +324,43 @@
       "buy": 9.98,
       "sell": 10.18,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.334Z"
+      "updatedAt": "2026-12-09T20:07:23.474Z"
     },
     {
       "slug": "alif-bank",
       "currency": "EUR",
       "type": "nbt",
-      "buy": 10.0789,
+      "buy": 10.093,
       "sell": null,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.335Z"
+      "updatedAt": "2026-12-09T20:07:23.476Z"
     },
     {
       "slug": "alif-bank",
       "currency": "RUB",
       "type": "transfer",
-      "buy": 0.1109,
-      "sell": 0.1131,
+      "buy": 0.1121,
+      "sell": 0.1143,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.337Z"
+      "updatedAt": "2026-12-09T20:07:23.477Z"
     },
     {
       "slug": "alif-bank",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1109,
-      "sell": 0.1131,
+      "buy": 0.1121,
+      "sell": 0.1143,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.338Z"
+      "updatedAt": "2026-12-09T20:07:23.478Z"
     },
     {
       "slug": "alif-bank",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1109,
-      "sell": 0.1131,
+      "buy": 0.1121,
+      "sell": 0.1143,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.340Z"
+      "updatedAt": "2026-12-09T20:07:23.479Z"
     },
     {
       "slug": "alif-bank",
@@ -369,16 +369,16 @@
       "buy": 0.105,
       "sell": 0.111,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.342Z"
+      "updatedAt": "2026-12-09T20:07:23.480Z"
     },
     {
       "slug": "alif-bank",
       "currency": "RUB",
       "type": "nbt",
-      "buy": 0.1113,
+      "buy": 0.1124,
       "sell": null,
       "sourceLabel": "Сайт банка (alif.tj)",
-      "updatedAt": "2026-12-09T03:22:49.343Z"
+      "updatedAt": "2026-12-09T20:07:23.481Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -387,7 +387,7 @@
       "buy": 9.21,
       "sell": 9.31,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.953Z"
+      "updatedAt": "2026-12-09T20:07:25.074Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -396,7 +396,7 @@
       "buy": 9.21,
       "sell": 9.31,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.955Z"
+      "updatedAt": "2026-12-09T20:07:25.076Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -405,7 +405,7 @@
       "buy": 9.21,
       "sell": 9.31,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.957Z"
+      "updatedAt": "2026-12-09T20:07:25.077Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -414,7 +414,7 @@
       "buy": 9.2325,
       "sell": null,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.959Z"
+      "updatedAt": "2026-12-09T20:07:25.094Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -423,7 +423,7 @@
       "buy": 9.9,
       "sell": 10.1,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.960Z"
+      "updatedAt": "2026-12-09T20:07:25.096Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -432,7 +432,7 @@
       "buy": 9.93,
       "sell": 10.12,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.962Z"
+      "updatedAt": "2026-12-09T20:07:25.097Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -441,7 +441,7 @@
       "buy": 9.93,
       "sell": 10.12,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.963Z"
+      "updatedAt": "2026-12-09T20:07:25.098Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -450,34 +450,34 @@
       "buy": 10.4013,
       "sell": null,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.964Z"
+      "updatedAt": "2026-12-09T20:07:25.100Z"
     },
     {
       "slug": "dushanbe-city-bank",
       "currency": "RUB",
       "type": "cash",
-      "buy": 0.107,
-      "sell": 0.109,
+      "buy": 0.106,
+      "sell": 0.108,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.966Z"
+      "updatedAt": "2026-12-09T20:07:25.101Z"
     },
     {
       "slug": "dushanbe-city-bank",
       "currency": "RUB",
       "type": "transfer",
-      "buy": 0.1111,
-      "sell": 0.1133,
+      "buy": 0.1112,
+      "sell": 0.1134,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.967Z"
+      "updatedAt": "2026-12-09T20:07:25.102Z"
     },
     {
       "slug": "dushanbe-city-bank",
       "currency": "RUB",
       "type": "legal",
-      "buy": 0.1111,
-      "sell": 0.1133,
+      "buy": 0.1112,
+      "sell": 0.1134,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.969Z"
+      "updatedAt": "2026-12-09T20:07:25.103Z"
     },
     {
       "slug": "dushanbe-city-bank",
@@ -486,7 +486,7 @@
       "buy": 0.1076,
       "sell": null,
       "sourceLabel": "Сайт банка (dc.tj)",
-      "updatedAt": "2026-12-09T03:22:50.970Z"
+      "updatedAt": "2026-12-09T20:07:25.104Z"
     },
     {
       "slug": "imon-international",
@@ -495,7 +495,7 @@
       "buy": 9.22,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.118Z"
+      "updatedAt": "2026-12-09T20:07:34.509Z"
     },
     {
       "slug": "imon-international",
@@ -504,16 +504,16 @@
       "buy": 9.22,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.120Z"
+      "updatedAt": "2026-12-09T20:07:34.553Z"
     },
     {
       "slug": "imon-international",
       "currency": "USD",
       "type": "nbt",
-      "buy": 9.2876,
+      "buy": 9.2912,
       "sell": null,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.121Z"
+      "updatedAt": "2026-12-09T20:07:34.555Z"
     },
     {
       "slug": "imon-international",
@@ -522,7 +522,7 @@
       "buy": 9.22,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.123Z"
+      "updatedAt": "2026-12-09T20:07:34.556Z"
     },
     {
       "slug": "imon-international",
@@ -531,7 +531,7 @@
       "buy": 9.22,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.124Z"
+      "updatedAt": "2026-12-09T20:07:34.557Z"
     },
     {
       "slug": "imon-international",
@@ -540,34 +540,34 @@
       "buy": 0.102,
       "sell": 0.107,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.126Z"
+      "updatedAt": "2026-12-09T20:07:34.558Z"
     },
     {
       "slug": "imon-international",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1109,
-      "sell": 0.1131,
+      "buy": 0.1115,
+      "sell": 0.1137,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.127Z"
+      "updatedAt": "2026-12-09T20:07:34.559Z"
     },
     {
       "slug": "imon-international",
       "currency": "RUB",
       "type": "nbt",
-      "buy": 0.1113,
+      "buy": 0.1124,
       "sell": null,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.128Z"
+      "updatedAt": "2026-12-09T20:07:34.561Z"
     },
     {
       "slug": "imon-international",
       "currency": "RUB",
       "type": "transfer",
-      "buy": 0.1109,
-      "sell": 0.1131,
+      "buy": 0.1121,
+      "sell": 0.1137,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.130Z"
+      "updatedAt": "2026-12-09T20:07:34.562Z"
     },
     {
       "slug": "imon-international",
@@ -576,7 +576,7 @@
       "buy": 0.102,
       "sell": 0.107,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.131Z"
+      "updatedAt": "2026-12-09T20:07:34.563Z"
     },
     {
       "slug": "imon-international",
@@ -585,7 +585,7 @@
       "buy": 9.8,
       "sell": 10.05,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.132Z"
+      "updatedAt": "2026-12-09T20:07:34.564Z"
     },
     {
       "slug": "imon-international",
@@ -594,16 +594,16 @@
       "buy": 9.9,
       "sell": 10.1,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.134Z"
+      "updatedAt": "2026-12-09T20:07:34.565Z"
     },
     {
       "slug": "imon-international",
       "currency": "EUR",
       "type": "nbt",
-      "buy": 10.0789,
+      "buy": 10.093,
       "sell": null,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.135Z"
+      "updatedAt": "2026-12-09T20:07:34.567Z"
     },
     {
       "slug": "imon-international",
@@ -612,7 +612,7 @@
       "buy": 9.9,
       "sell": 10.1,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.136Z"
+      "updatedAt": "2026-12-09T20:07:34.568Z"
     },
     {
       "slug": "imon-international",
@@ -621,16 +621,16 @@
       "buy": 9.8,
       "sell": 10.05,
       "sourceLabel": "Сайт банка (imon.tj)",
-      "updatedAt": "2026-12-09T03:23:01.138Z"
+      "updatedAt": "2026-12-09T20:07:34.569Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "USD",
       "type": "cash",
       "buy": 9.21,
-      "sell": null,
+      "sell": 9.31,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.405Z"
+      "updatedAt": "2026-12-09T20:08:03.677Z"
     },
     {
       "slug": "eskhata-bank",
@@ -639,34 +639,34 @@
       "buy": 9.31,
       "sell": null,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.407Z"
+      "updatedAt": "2026-12-09T20:08:03.679Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "USD",
       "type": "legal",
       "buy": 9.21,
-      "sell": null,
+      "sell": 9.31,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.409Z"
+      "updatedAt": "2026-12-09T20:08:03.680Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "USD",
       "type": "transfer",
       "buy": 9.21,
-      "sell": null,
+      "sell": 9.31,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.410Z"
+      "updatedAt": "2026-12-09T20:08:03.681Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "EUR",
       "type": "cash",
       "buy": 9.9,
-      "sell": null,
+      "sell": 10.1,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.412Z"
+      "updatedAt": "2026-12-09T20:08:03.682Z"
     },
     {
       "slug": "eskhata-bank",
@@ -675,97 +675,97 @@
       "buy": 10.15,
       "sell": null,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.413Z"
+      "updatedAt": "2026-12-09T20:08:03.684Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "EUR",
       "type": "legal",
       "buy": 9.96,
-      "sell": null,
+      "sell": 10.15,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.415Z"
+      "updatedAt": "2026-12-09T20:08:03.685Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "EUR",
       "type": "transfer",
       "buy": 9.96,
-      "sell": null,
+      "sell": 10.15,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.419Z"
+      "updatedAt": "2026-12-09T20:08:03.686Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "RUB",
       "type": "cash",
-      "buy": 0.106,
-      "sell": null,
+      "buy": 0.107,
+      "sell": 0.109,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.420Z"
+      "updatedAt": "2026-12-09T20:08:03.688Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "RUB",
       "type": "loan",
-      "buy": 0.1131,
+      "buy": 0.1143,
       "sell": null,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.422Z"
+      "updatedAt": "2026-12-09T20:08:03.689Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "RUB",
       "type": "legal",
-      "buy": 0.1109,
-      "sell": null,
+      "buy": 0.1121,
+      "sell": 0.1143,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.423Z"
+      "updatedAt": "2026-12-09T20:08:03.690Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "RUB",
       "type": "transfer",
-      "buy": 0.1109,
-      "sell": null,
+      "buy": 0.1121,
+      "sell": 0.1141,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.425Z"
+      "updatedAt": "2026-12-09T20:08:03.691Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "CNY",
       "type": "legal",
       "buy": 1.365,
-      "sell": null,
+      "sell": 1.415,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.426Z"
+      "updatedAt": "2026-12-09T20:08:03.692Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "KZT",
       "type": "legal",
       "buy": 0.2,
-      "sell": null,
+      "sell": 0.207,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.427Z"
+      "updatedAt": "2026-12-09T20:08:03.693Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "AED",
       "type": "legal",
       "buy": 2.48,
-      "sell": null,
+      "sell": 2.538,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.429Z"
+      "updatedAt": "2026-12-09T20:08:03.694Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "TRY",
       "type": "legal",
       "buy": 0.18,
-      "sell": null,
+      "sell": 0.21,
       "sourceLabel": "Сайт банка (eskhata.com)",
-      "updatedAt": "2026-12-09T03:23:28.430Z"
+      "updatedAt": "2026-12-09T20:08:03.696Z"
     },
     {
       "slug": "amonatbank",
@@ -855,25 +855,25 @@
       "buy": 0.1,
       "sell": 0.1113,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.424Z"
+      "updatedAt": "2026-12-09T20:07:35.604Z"
     },
     {
       "slug": "tawhidbank",
       "currency": "RUB",
       "type": "transfer",
-      "buy": 0.1109,
-      "sell": 0.1131,
+      "buy": 0.1121,
+      "sell": 0.1143,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.426Z"
+      "updatedAt": "2026-12-09T20:07:35.614Z"
     },
     {
       "slug": "tawhidbank",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1109,
-      "sell": 0.1131,
+      "buy": 0.1121,
+      "sell": 0.1143,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.429Z"
+      "updatedAt": "2026-12-09T20:07:35.618Z"
     },
     {
       "slug": "tawhidbank",
@@ -882,7 +882,7 @@
       "buy": 9.24,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.430Z"
+      "updatedAt": "2026-12-09T20:07:35.624Z"
     },
     {
       "slug": "tawhidbank",
@@ -891,7 +891,7 @@
       "buy": 9.24,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.432Z"
+      "updatedAt": "2026-12-09T20:07:35.634Z"
     },
     {
       "slug": "tawhidbank",
@@ -900,7 +900,7 @@
       "buy": 9.24,
       "sell": 9.3,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.433Z"
+      "updatedAt": "2026-12-09T20:07:35.640Z"
     },
     {
       "slug": "tawhidbank",
@@ -909,7 +909,7 @@
       "buy": 9.9,
       "sell": 10.1,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.435Z"
+      "updatedAt": "2026-12-09T20:07:35.644Z"
     },
     {
       "slug": "tawhidbank",
@@ -918,7 +918,7 @@
       "buy": 10,
       "sell": 10.14,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.436Z"
+      "updatedAt": "2026-12-09T20:07:35.648Z"
     },
     {
       "slug": "tawhidbank",
@@ -927,7 +927,7 @@
       "buy": 10,
       "sell": 10.14,
       "sourceLabel": "Сайт банка (tawhidbank.tj)",
-      "updatedAt": "2026-12-09T03:23:02.438Z"
+      "updatedAt": "2026-12-09T20:07:35.650Z"
     },
     {
       "slug": "zudamal",
@@ -936,7 +936,7 @@
       "buy": 9.15,
       "sell": 9.25,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.694Z"
+      "updatedAt": "2026-12-09T20:07:50.495Z"
     },
     {
       "slug": "zudamal",
@@ -945,7 +945,7 @@
       "buy": 9.15,
       "sell": 9.25,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.696Z"
+      "updatedAt": "2026-12-09T20:07:50.510Z"
     },
     {
       "slug": "zudamal",
@@ -954,7 +954,7 @@
       "buy": 9.15,
       "sell": 9.25,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.698Z"
+      "updatedAt": "2026-12-09T20:07:50.511Z"
     },
     {
       "slug": "zudamal",
@@ -963,7 +963,7 @@
       "buy": 10.15,
       "sell": 10.35,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.699Z"
+      "updatedAt": "2026-12-09T20:07:50.513Z"
     },
     {
       "slug": "zudamal",
@@ -972,7 +972,7 @@
       "buy": 10.15,
       "sell": 10.35,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.701Z"
+      "updatedAt": "2026-12-09T20:07:50.519Z"
     },
     {
       "slug": "zudamal",
@@ -981,7 +981,7 @@
       "buy": 10.15,
       "sell": 10.35,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.703Z"
+      "updatedAt": "2026-12-09T20:07:50.520Z"
     },
     {
       "slug": "zudamal",
@@ -990,7 +990,7 @@
       "buy": 0.102,
       "sell": 0.1132,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.704Z"
+      "updatedAt": "2026-12-09T20:07:50.526Z"
     },
     {
       "slug": "zudamal",
@@ -999,7 +999,7 @@
       "buy": 0.1116,
       "sell": 0.1136,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.706Z"
+      "updatedAt": "2026-12-09T20:07:50.535Z"
     },
     {
       "slug": "zudamal",
@@ -1008,34 +1008,34 @@
       "buy": 0.1116,
       "sell": 0.1135,
       "sourceLabel": "Сайт банка (zudamal.tj)",
-      "updatedAt": "2026-12-09T03:23:17.707Z"
+      "updatedAt": "2026-12-09T20:07:50.536Z"
     },
     {
       "slug": "shukr-moliya",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.2,
+      "buy": 9.21,
       "sell": 9.31,
       "sourceLabel": "Сайт банка (shukr.tj)",
-      "updatedAt": "2026-12-09T03:23:19.986Z"
+      "updatedAt": "2026-12-09T20:07:52.796Z"
     },
     {
       "slug": "shukr-moliya",
       "currency": "RUB",
       "type": "cash",
-      "buy": 0.0998,
-      "sell": 0.1054,
+      "buy": 0.1009,
+      "sell": 0.1065,
       "sourceLabel": "Сайт банка (shukr.tj)",
-      "updatedAt": "2026-12-09T03:23:19.988Z"
+      "updatedAt": "2026-12-09T20:07:52.797Z"
     },
     {
       "slug": "shukr-moliya",
       "currency": "EUR",
       "type": "cash",
-      "buy": 9.68,
-      "sell": 10.13,
+      "buy": 9.69,
+      "sell": 10.14,
       "sourceLabel": "Сайт банка (shukr.tj)",
-      "updatedAt": "2026-12-09T03:23:19.990Z"
+      "updatedAt": "2026-12-09T20:07:52.799Z"
     },
     {
       "slug": "mbt",
@@ -1170,7 +1170,7 @@
       "buy": 9.21,
       "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.591Z"
+      "updatedAt": "2026-12-09T20:07:21.534Z"
     },
     {
       "slug": "eskhata-bank",
@@ -1179,79 +1179,79 @@
       "buy": 9.21,
       "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.594Z"
+      "updatedAt": "2026-12-09T20:07:21.536Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1113,
-      "sell": 0.1135,
+      "buy": 0.1109,
+      "sell": 0.1131,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.595Z"
+      "updatedAt": "2026-12-09T20:07:21.538Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1113,
-      "sell": 0.1133,
+      "buy": 0.1109,
+      "sell": 0.1129,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.598Z"
+      "updatedAt": "2026-12-09T20:07:21.540Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "EUR",
       "type": "noncash",
-      "buy": 9.93,
-      "sell": 10.12,
+      "buy": 9.96,
+      "sell": 10.15,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.599Z"
+      "updatedAt": "2026-12-09T20:07:21.541Z"
     },
     {
       "slug": "eskhata-bank",
       "currency": "EUR",
       "type": "card",
-      "buy": 9.93,
-      "sell": 10.12,
+      "buy": 9.96,
+      "sell": 10.15,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.602Z"
+      "updatedAt": "2026-12-09T20:07:21.544Z"
     },
     {
       "slug": "orienbank",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.23,
-      "sell": 9.34,
+      "buy": 9.22,
+      "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.613Z"
+      "updatedAt": "2026-12-09T20:07:21.548Z"
     },
     {
       "slug": "orienbank",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.23,
-      "sell": 9.34,
+      "buy": 9.22,
+      "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.615Z"
+      "updatedAt": "2026-12-09T20:07:21.549Z"
     },
     {
       "slug": "orienbank",
       "currency": "USD",
       "type": "card",
-      "buy": 9.23,
-      "sell": 9.34,
+      "buy": 9.22,
+      "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.616Z"
+      "updatedAt": "2026-12-09T20:07:21.550Z"
     },
     {
       "slug": "orienbank",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.111,
-      "sell": 0.116,
+      "buy": 0.11,
+      "sell": 0.115,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.617Z"
+      "updatedAt": "2026-12-09T20:07:21.552Z"
     },
     {
       "slug": "orienbank",
@@ -1260,16 +1260,16 @@
       "buy": 0.07,
       "sell": 0.109,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.618Z"
+      "updatedAt": "2026-12-09T20:07:21.553Z"
     },
     {
       "slug": "orienbank",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1116,
-      "sell": 0.114,
+      "buy": 0.1109,
+      "sell": 0.1135,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.620Z"
+      "updatedAt": "2026-12-09T20:07:21.554Z"
     },
     {
       "slug": "orienbank",
@@ -1278,7 +1278,7 @@
       "buy": 10.1,
       "sell": 10.35,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.621Z"
+      "updatedAt": "2026-12-09T20:07:21.555Z"
     },
     {
       "slug": "orienbank",
@@ -1287,7 +1287,7 @@
       "buy": 10,
       "sell": 10.25,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.622Z"
+      "updatedAt": "2026-12-09T20:07:21.556Z"
     },
     {
       "slug": "orienbank",
@@ -1296,34 +1296,34 @@
       "buy": 10.1,
       "sell": 10.25,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.623Z"
+      "updatedAt": "2026-12-09T20:07:21.557Z"
     },
     {
       "slug": "ikb-tajikistan",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.23,
-      "sell": 9.33,
+      "buy": 9.2,
+      "sell": 9.3,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.633Z"
+      "updatedAt": "2026-12-09T20:07:21.568Z"
     },
     {
       "slug": "ikb-tajikistan",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.25,
-      "sell": 9.33,
+      "buy": 9.21,
+      "sell": 9.3,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.634Z"
+      "updatedAt": "2026-12-09T20:07:21.569Z"
     },
     {
       "slug": "ikb-tajikistan",
       "currency": "USD",
       "type": "card",
-      "buy": 9.23,
-      "sell": 9.33,
+      "buy": 9.2,
+      "sell": 9.3,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.645Z"
+      "updatedAt": "2026-12-09T20:07:21.570Z"
     },
     {
       "slug": "ikb-tajikistan",
@@ -1332,7 +1332,7 @@
       "buy": 0.1,
       "sell": 0.109,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.646Z"
+      "updatedAt": "2026-12-09T20:07:21.572Z"
     },
     {
       "slug": "ikb-tajikistan",
@@ -1341,106 +1341,106 @@
       "buy": 0.1,
       "sell": 0.108,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.647Z"
+      "updatedAt": "2026-12-09T20:07:21.573Z"
     },
     {
       "slug": "ikb-tajikistan",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1119,
-      "sell": 0.1136,
+      "buy": 0.1109,
+      "sell": 0.1126,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.648Z"
+      "updatedAt": "2026-12-09T20:07:21.574Z"
     },
     {
       "slug": "ikb-tajikistan",
       "currency": "EUR",
       "type": "noncash",
-      "buy": 9.81,
-      "sell": 10.11,
+      "buy": 9.78,
+      "sell": 10.08,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.649Z"
+      "updatedAt": "2026-12-09T20:07:21.575Z"
     },
     {
       "slug": "ikb-tajikistan",
       "currency": "EUR",
       "type": "cash",
-      "buy": 9.91,
-      "sell": 10.11,
+      "buy": 9.88,
+      "sell": 10.08,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.650Z"
+      "updatedAt": "2026-12-09T20:07:21.576Z"
     },
     {
       "slug": "ikb-tajikistan",
       "currency": "EUR",
       "type": "card",
-      "buy": 9.91,
-      "sell": 10.11,
+      "buy": 9.88,
+      "sell": 10.08,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.651Z"
+      "updatedAt": "2026-12-09T20:07:21.577Z"
     },
     {
       "slug": "aktiv-bank",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.25,
-      "sell": 9.35,
+      "buy": 9.24,
+      "sell": 9.32,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.655Z"
+      "updatedAt": "2026-12-09T20:07:21.581Z"
     },
     {
       "slug": "aktiv-bank",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.25,
-      "sell": 9.35,
+      "buy": 9.24,
+      "sell": 9.32,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.656Z"
+      "updatedAt": "2026-12-09T20:07:21.583Z"
     },
     {
       "slug": "aktiv-bank",
       "currency": "USD",
       "type": "card",
-      "buy": 9.25,
-      "sell": 9.35,
+      "buy": 9.24,
+      "sell": 9.32,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.657Z"
+      "updatedAt": "2026-12-09T20:07:21.584Z"
     },
     {
       "slug": "aktiv-bank",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1119,
-      "sell": 0.1141,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.658Z"
-    },
-    {
-      "slug": "aktiv-bank",
-      "currency": "RUB",
-      "type": "cash",
-      "buy": 0.09,
+      "buy": 0.1108,
       "sell": 0.113,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.659Z"
+      "updatedAt": "2026-12-09T20:07:21.585Z"
+    },
+    {
+      "slug": "aktiv-bank",
+      "currency": "RUB",
+      "type": "cash",
+      "buy": 0.1,
+      "sell": 0.11,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.586Z"
     },
     {
       "slug": "aktiv-bank",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1113,
-      "sell": 0.1141,
+      "buy": 0.1108,
+      "sell": 0.113,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.660Z"
+      "updatedAt": "2026-12-09T20:07:21.587Z"
     },
     {
       "slug": "aktiv-bank",
       "currency": "EUR",
       "type": "noncash",
-      "buy": 9.97,
-      "sell": 10.17,
+      "buy": 9.98,
+      "sell": 10.18,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.661Z"
+      "updatedAt": "2026-12-09T20:07:21.588Z"
     },
     {
       "slug": "aktiv-bank",
@@ -1449,133 +1449,133 @@
       "buy": 9.9,
       "sell": 10.1,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.663Z"
+      "updatedAt": "2026-12-09T20:07:21.589Z"
     },
     {
       "slug": "aktiv-bank",
       "currency": "EUR",
       "type": "card",
-      "buy": 9.97,
-      "sell": 10.17,
+      "buy": 9.98,
+      "sell": 10.18,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.664Z"
+      "updatedAt": "2026-12-09T20:07:21.590Z"
     },
     {
       "slug": "sanoatsodirotbonk",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.24,
+      "buy": 9.23,
       "sell": 9.34,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.669Z"
+      "updatedAt": "2026-12-09T20:07:21.797Z"
     },
     {
       "slug": "sanoatsodirotbonk",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.24,
+      "buy": 9.23,
       "sell": 9.34,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.670Z"
+      "updatedAt": "2026-12-09T20:07:21.799Z"
     },
     {
       "slug": "sanoatsodirotbonk",
       "currency": "USD",
       "type": "card",
-      "buy": 9.24,
+      "buy": 9.23,
       "sell": 9.34,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.672Z"
+      "updatedAt": "2026-12-09T20:07:21.800Z"
     },
     {
       "slug": "sanoatsodirotbonk",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1119,
-      "sell": 0.113,
+      "buy": 0.1109,
+      "sell": 0.1131,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.673Z"
+      "updatedAt": "2026-12-09T20:07:21.802Z"
     },
     {
       "slug": "sanoatsodirotbonk",
       "currency": "RUB",
       "type": "cash",
       "buy": 0.08,
-      "sell": 0.1125,
+      "sell": 0.1115,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.678Z"
+      "updatedAt": "2026-12-09T20:07:21.803Z"
     },
     {
       "slug": "sanoatsodirotbonk",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1119,
+      "buy": 0.1109,
+      "sell": 0.1131,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.805Z"
+    },
+    {
+      "slug": "sanoatsodirotbonk",
+      "currency": "EUR",
+      "type": "noncash",
+      "buy": 9.5,
+      "sell": 10.3,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.806Z"
+    },
+    {
+      "slug": "sanoatsodirotbonk",
+      "currency": "EUR",
+      "type": "cash",
+      "buy": 9.5,
+      "sell": 10.3,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.807Z"
+    },
+    {
+      "slug": "sanoatsodirotbonk",
+      "currency": "EUR",
+      "type": "card",
+      "buy": 9.5,
+      "sell": 10.3,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.808Z"
+    },
+    {
+      "slug": "freedom-bank",
+      "currency": "USD",
+      "type": "noncash",
+      "buy": 9.2,
+      "sell": 9.31,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.812Z"
+    },
+    {
+      "slug": "freedom-bank",
+      "currency": "USD",
+      "type": "cash",
+      "buy": 9.2,
+      "sell": 9.31,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.813Z"
+    },
+    {
+      "slug": "freedom-bank",
+      "currency": "USD",
+      "type": "card",
+      "buy": 9.2,
+      "sell": 9.31,
+      "sourceLabel": "НБТ (курсы коммерческих банков)",
+      "updatedAt": "2026-12-09T20:07:21.814Z"
+    },
+    {
+      "slug": "freedom-bank",
+      "currency": "RUB",
+      "type": "noncash",
+      "buy": 0.1108,
       "sell": 0.113,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.681Z"
-    },
-    {
-      "slug": "sanoatsodirotbonk",
-      "currency": "EUR",
-      "type": "noncash",
-      "buy": 9.5,
-      "sell": 10.3,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.688Z"
-    },
-    {
-      "slug": "sanoatsodirotbonk",
-      "currency": "EUR",
-      "type": "cash",
-      "buy": 9.5,
-      "sell": 10.3,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.690Z"
-    },
-    {
-      "slug": "sanoatsodirotbonk",
-      "currency": "EUR",
-      "type": "card",
-      "buy": 9.5,
-      "sell": 10.3,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.692Z"
-    },
-    {
-      "slug": "freedom-bank",
-      "currency": "USD",
-      "type": "noncash",
-      "buy": 9.2,
-      "sell": 9.33,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.698Z"
-    },
-    {
-      "slug": "freedom-bank",
-      "currency": "USD",
-      "type": "cash",
-      "buy": 9.2,
-      "sell": 9.33,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.699Z"
-    },
-    {
-      "slug": "freedom-bank",
-      "currency": "USD",
-      "type": "card",
-      "buy": 9.2,
-      "sell": 9.33,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.701Z"
-    },
-    {
-      "slug": "freedom-bank",
-      "currency": "RUB",
-      "type": "noncash",
-      "buy": 0.1119,
-      "sell": 0.1141,
-      "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.702Z"
+      "updatedAt": "2026-12-09T20:07:21.815Z"
     },
     {
       "slug": "freedom-bank",
@@ -1584,97 +1584,97 @@
       "buy": 0.102,
       "sell": 0.109,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.703Z"
+      "updatedAt": "2026-12-09T20:07:21.818Z"
     },
     {
       "slug": "freedom-bank",
       "currency": "EUR",
       "type": "noncash",
-      "buy": 9.96,
-      "sell": 10.15,
+      "buy": 9.97,
+      "sell": 10.16,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.704Z"
+      "updatedAt": "2026-12-09T20:07:21.820Z"
     },
     {
       "slug": "freedom-bank",
       "currency": "EUR",
       "type": "cash",
-      "buy": 9.95,
-      "sell": 10.14,
+      "buy": 9.91,
+      "sell": 10.11,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.705Z"
+      "updatedAt": "2026-12-09T20:07:21.821Z"
     },
     {
       "slug": "freedom-bank",
       "currency": "EUR",
       "type": "card",
-      "buy": 9.96,
-      "sell": 10.15,
+      "buy": 9.97,
+      "sell": 10.16,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.706Z"
+      "updatedAt": "2026-12-09T20:07:21.822Z"
     },
     {
       "slug": "vasl-bank",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.27,
-      "sell": 9.33,
+      "buy": 9.25,
+      "sell": 9.32,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.710Z"
+      "updatedAt": "2026-12-09T20:07:21.825Z"
     },
     {
       "slug": "vasl-bank",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.27,
+      "buy": 9.25,
       "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.711Z"
+      "updatedAt": "2026-12-09T20:07:21.826Z"
     },
     {
       "slug": "vasl-bank",
       "currency": "USD",
       "type": "card",
-      "buy": 9.2,
-      "sell": 9.33,
+      "buy": 9.25,
+      "sell": 9.32,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.712Z"
+      "updatedAt": "2026-12-09T20:07:21.828Z"
     },
     {
       "slug": "vasl-bank",
       "currency": "RUB",
       "type": "noncash",
       "buy": 0.11,
-      "sell": 0.1147,
+      "sell": 0.114,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.713Z"
+      "updatedAt": "2026-12-09T20:07:21.829Z"
     },
     {
       "slug": "vasl-bank",
       "currency": "RUB",
       "type": "cash",
-      "buy": 0.105,
-      "sell": 0.112,
+      "buy": 0.1045,
+      "sell": 0.111,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.715Z"
+      "updatedAt": "2026-12-09T20:07:21.830Z"
     },
     {
       "slug": "vasl-bank",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1121,
+      "buy": 0.111,
       "sell": 0.117,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.718Z"
+      "updatedAt": "2026-12-09T20:07:21.831Z"
     },
     {
       "slug": "vasl-bank",
       "currency": "EUR",
       "type": "noncash",
-      "buy": 9.9,
+      "buy": 9.8,
       "sell": 10.3,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.720Z"
+      "updatedAt": "2026-12-09T20:07:21.832Z"
     },
     {
       "slug": "vasl-bank",
@@ -1683,7 +1683,7 @@
       "buy": 9.8,
       "sell": 10.3,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.721Z"
+      "updatedAt": "2026-12-09T20:07:21.834Z"
     },
     {
       "slug": "vasl-bank",
@@ -1692,34 +1692,34 @@
       "buy": 9.8,
       "sell": 10.3,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.722Z"
+      "updatedAt": "2026-12-09T20:07:21.835Z"
     },
     {
       "slug": "finca",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.25,
-      "sell": 9.35,
+      "buy": 9.23,
+      "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.733Z"
+      "updatedAt": "2026-12-09T20:07:21.838Z"
     },
     {
       "slug": "finca",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.25,
-      "sell": 9.35,
+      "buy": 9.23,
+      "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.738Z"
+      "updatedAt": "2026-12-09T20:07:21.840Z"
     },
     {
       "slug": "finca",
       "currency": "USD",
       "type": "card",
-      "buy": 9.25,
-      "sell": 9.35,
+      "buy": 9.23,
+      "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.743Z"
+      "updatedAt": "2026-12-09T20:07:21.841Z"
     },
     {
       "slug": "finca",
@@ -1728,7 +1728,7 @@
       "buy": 0.11,
       "sell": 0.1122,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.744Z"
+      "updatedAt": "2026-12-09T20:07:21.842Z"
     },
     {
       "slug": "finca",
@@ -1737,16 +1737,16 @@
       "buy": 0.1,
       "sell": 0.11,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.747Z"
+      "updatedAt": "2026-12-09T20:07:21.843Z"
     },
     {
       "slug": "finca",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1113,
-      "sell": 0.1135,
+      "buy": 0.1109,
+      "sell": 0.1131,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.748Z"
+      "updatedAt": "2026-12-09T20:07:21.845Z"
     },
     {
       "slug": "finca",
@@ -1755,7 +1755,7 @@
       "buy": 10.05,
       "sell": 10.25,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.750Z"
+      "updatedAt": "2026-12-09T20:07:21.846Z"
     },
     {
       "slug": "finca",
@@ -1764,7 +1764,7 @@
       "buy": 9.95,
       "sell": 10.2,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.751Z"
+      "updatedAt": "2026-12-09T20:07:21.847Z"
     },
     {
       "slug": "finca",
@@ -1773,7 +1773,7 @@
       "buy": 10.05,
       "sell": 10.25,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.752Z"
+      "updatedAt": "2026-12-09T20:07:21.849Z"
     },
     {
       "slug": "azizi-moliya",
@@ -1782,7 +1782,7 @@
       "buy": 9.26,
       "sell": 9.32,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.754Z"
+      "updatedAt": "2026-12-09T20:07:21.850Z"
     },
     {
       "slug": "azizi-moliya",
@@ -1791,7 +1791,7 @@
       "buy": 9.26,
       "sell": 9.33,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.760Z"
+      "updatedAt": "2026-12-09T20:07:21.852Z"
     },
     {
       "slug": "azizi-moliya",
@@ -1800,16 +1800,16 @@
       "buy": 9.26,
       "sell": 9.32,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.765Z"
+      "updatedAt": "2026-12-09T20:07:21.853Z"
     },
     {
       "slug": "azizi-moliya",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1113,
-      "sell": 0.1133,
+      "buy": 0.1103,
+      "sell": 0.1123,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.773Z"
+      "updatedAt": "2026-12-09T20:07:21.854Z"
     },
     {
       "slug": "azizi-moliya",
@@ -1818,70 +1818,70 @@
       "buy": 0.1,
       "sell": 0.112,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.777Z"
+      "updatedAt": "2026-12-09T20:07:21.855Z"
     },
     {
       "slug": "azizi-moliya",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1113,
-      "sell": 0.1133,
+      "buy": 0.1103,
+      "sell": 0.1123,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.780Z"
+      "updatedAt": "2026-12-09T20:07:21.856Z"
     },
     {
       "slug": "matin",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.26,
-      "sell": 9.34,
+      "buy": 9.23,
+      "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.789Z"
+      "updatedAt": "2026-12-09T20:07:21.860Z"
     },
     {
       "slug": "matin",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.26,
-      "sell": 9.34,
+      "buy": 9.23,
+      "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.793Z"
+      "updatedAt": "2026-12-09T20:07:21.861Z"
     },
     {
       "slug": "matin",
       "currency": "USD",
       "type": "card",
-      "buy": 9.26,
-      "sell": 9.34,
+      "buy": 9.23,
+      "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.796Z"
+      "updatedAt": "2026-12-09T20:07:21.862Z"
     },
     {
       "slug": "matin",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1113,
-      "sell": 0.1133,
+      "buy": 0.1109,
+      "sell": 0.1129,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.799Z"
+      "updatedAt": "2026-12-09T20:07:21.863Z"
     },
     {
       "slug": "matin",
       "currency": "RUB",
       "type": "cash",
-      "buy": 0.107,
-      "sell": 0.109,
+      "buy": 0.103,
+      "sell": 0.11,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.801Z"
+      "updatedAt": "2026-12-09T20:07:21.864Z"
     },
     {
       "slug": "matin",
       "currency": "RUB",
       "type": "card",
-      "buy": 0.1113,
-      "sell": 0.1133,
+      "buy": 0.1109,
+      "sell": 0.1129,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.802Z"
+      "updatedAt": "2026-12-09T20:07:21.866Z"
     },
     {
       "slug": "matin",
@@ -1890,7 +1890,7 @@
       "buy": 10,
       "sell": 10.2,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.804Z"
+      "updatedAt": "2026-12-09T20:07:21.867Z"
     },
     {
       "slug": "matin",
@@ -1899,7 +1899,7 @@
       "buy": 9.95,
       "sell": 10.15,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.805Z"
+      "updatedAt": "2026-12-09T20:07:21.868Z"
     },
     {
       "slug": "matin",
@@ -1908,34 +1908,34 @@
       "buy": 10,
       "sell": 10.2,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.806Z"
+      "updatedAt": "2026-12-09T20:07:21.869Z"
     },
     {
       "slug": "lols-moliya",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.26,
-      "sell": 9.35,
+      "buy": 9.23,
+      "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.810Z"
+      "updatedAt": "2026-12-09T20:07:21.873Z"
     },
     {
       "slug": "lols-moliya",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.26,
-      "sell": 9.35,
+      "buy": 9.23,
+      "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.812Z"
+      "updatedAt": "2026-12-09T20:07:21.874Z"
     },
     {
       "slug": "lols-moliya",
       "currency": "RUB",
       "type": "noncash",
-      "buy": 0.1113,
-      "sell": 0.1133,
+      "buy": 0.1109,
+      "sell": 0.1129,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.813Z"
+      "updatedAt": "2026-12-09T20:07:21.875Z"
     },
     {
       "slug": "lols-moliya",
@@ -1944,7 +1944,7 @@
       "buy": 0.1,
       "sell": 0.113,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.814Z"
+      "updatedAt": "2026-12-09T20:07:21.877Z"
     },
     {
       "slug": "lols-moliya",
@@ -1953,7 +1953,7 @@
       "buy": 9.98,
       "sell": 10.18,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.816Z"
+      "updatedAt": "2026-12-09T20:07:21.878Z"
     },
     {
       "slug": "lols-moliya",
@@ -1962,25 +1962,25 @@
       "buy": 9.98,
       "sell": 10.18,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.817Z"
+      "updatedAt": "2026-12-09T20:07:21.879Z"
     },
     {
       "slug": "sunduk",
       "currency": "USD",
       "type": "noncash",
-      "buy": 9.31,
-      "sell": 9.36,
+      "buy": 9.25,
+      "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.823Z"
+      "updatedAt": "2026-12-09T20:07:21.885Z"
     },
     {
       "slug": "sunduk",
       "currency": "USD",
       "type": "cash",
-      "buy": 9.31,
-      "sell": 9.36,
+      "buy": 9.25,
+      "sell": 9.31,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.824Z"
+      "updatedAt": "2026-12-09T20:07:21.886Z"
     },
     {
       "slug": "sunduk",
@@ -1989,7 +1989,7 @@
       "buy": 0.11,
       "sell": 0.113,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.825Z"
+      "updatedAt": "2026-12-09T20:07:21.887Z"
     },
     {
       "slug": "sunduk",
@@ -1998,7 +1998,7 @@
       "buy": 0.103,
       "sell": 0.105,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.826Z"
+      "updatedAt": "2026-12-09T20:07:21.889Z"
     },
     {
       "slug": "sunduk",
@@ -2007,7 +2007,7 @@
       "buy": 9.9,
       "sell": 10.15,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.828Z"
+      "updatedAt": "2026-12-09T20:07:21.890Z"
     },
     {
       "slug": "sunduk",
@@ -2016,76 +2016,10 @@
       "buy": 9.9,
       "sell": 10.15,
       "sourceLabel": "НБТ (курсы коммерческих банков)",
-      "updatedAt": "2026-12-08T17:47:41.829Z"
+      "updatedAt": "2026-12-09T20:07:21.891Z"
     }
   ],
   "history": [
-    {
-      "slug": "dushanbe-city-bank",
-      "sourceLabel": "Сайт банка (dc.tj)",
-      "recordedAt": "2026-09-10T03:31:48.712Z",
-      "usdBuy": 9.18,
-      "usdSell": 9.27,
-      "rubBuy": 0.106,
-      "rubSell": 0.1081,
-      "eurBuy": 10.6,
-      "eurSell": 10.81
-    },
-    {
-      "slug": "imon-international",
-      "sourceLabel": "Сайт банка (imon.tj)",
-      "recordedAt": "2026-09-10T03:31:54.929Z",
-      "usdBuy": 9.21,
-      "usdSell": 9.27,
-      "rubBuy": 0.1073,
-      "rubSell": 0.1094,
-      "eurBuy": 10.57,
-      "eurSell": 10.78
-    },
-    {
-      "slug": "dushanbe-city-bank",
-      "sourceLabel": "Сайт банка (dc.tj)",
-      "recordedAt": "2026-09-10T10:50:26.733Z",
-      "usdBuy": 9.18,
-      "usdSell": 9.27,
-      "rubBuy": 0.1088,
-      "rubSell": 0.1109,
-      "eurBuy": 10.6,
-      "eurSell": 10.81
-    },
-    {
-      "slug": "imon-international",
-      "sourceLabel": "Сайт банка (imon.tj)",
-      "recordedAt": "2026-09-10T10:50:34.199Z",
-      "usdBuy": 9.21,
-      "usdSell": 9.27,
-      "rubBuy": 0.1088,
-      "rubSell": 0.1109,
-      "eurBuy": 10.57,
-      "eurSell": 10.78
-    },
-    {
-      "slug": "humo",
-      "sourceLabel": "Сайт банка (humo.tj)",
-      "recordedAt": "2026-09-10T10:51:04.573Z",
-      "usdBuy": 9.2,
-      "usdSell": 9.27,
-      "rubBuy": 0.1088,
-      "rubSell": 0.1099,
-      "eurBuy": 10.7,
-      "eurSell": 10.8
-    },
-    {
-      "slug": "imon-international",
-      "sourceLabel": "Сайт банка (imon.tj)",
-      "recordedAt": "2026-09-10T15:59:29.530Z",
-      "usdBuy": 9.21,
-      "usdSell": 9.27,
-      "rubBuy": 0.1091,
-      "rubSell": 0.1109,
-      "eurBuy": 10.57,
-      "eurSell": 10.78
-    },
     {
       "slug": "arvand",
       "sourceLabel": "Сайт банка (arvand.tj)",
@@ -4835,6 +4769,39 @@
       "rubSell": 0.1131,
       "eurBuy": 10,
       "eurSell": 10.14
+    },
+    {
+      "slug": "dushanbe-city-bank",
+      "sourceLabel": "Сайт банка (dc.tj)",
+      "recordedAt": "2026-12-09T20:07:25.108Z",
+      "usdBuy": 9.21,
+      "usdSell": 9.31,
+      "rubBuy": 0.1112,
+      "rubSell": 0.1134,
+      "eurBuy": 9.93,
+      "eurSell": 10.12
+    },
+    {
+      "slug": "imon-international",
+      "sourceLabel": "Сайт банка (imon.tj)",
+      "recordedAt": "2026-12-09T20:07:34.571Z",
+      "usdBuy": 9.22,
+      "usdSell": 9.3,
+      "rubBuy": 0.1121,
+      "rubSell": 0.1137,
+      "eurBuy": 9.9,
+      "eurSell": 10.1
+    },
+    {
+      "slug": "humo",
+      "sourceLabel": "Сайт банка (humo.tj)",
+      "recordedAt": "2026-12-09T20:08:04.657Z",
+      "usdBuy": 9.2,
+      "usdSell": 9.3,
+      "rubBuy": 0.1121,
+      "rubSell": 0.1132,
+      "eurBuy": 10.05,
+      "eurSell": 10.15
     }
   ]
 }
