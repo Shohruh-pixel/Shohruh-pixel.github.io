@@ -24,6 +24,8 @@ button{cursor:pointer}
 
 <style>
 #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000;transform:translate(var(--sx),var(--sy)) scale(var(--z));transition:transform .16s ease-out}
+#gunCanvas,#zonesCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#zonesCanvas{display:none}body.zones #zonesCanvas{display:block}
 #vig{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 140px 50px rgba(255,20,20,.85)}
 #vig.show{animation:vig .45s ease-out}
 @keyframes vig{0%{opacity:1}100%{opacity:0}}
@@ -31,14 +33,23 @@ button{cursor:pointer}
 </style>
 <video id="cam" playsinline muted autoplay></video>
 <div id="low"></div>
+<canvas id="gunCanvas"></canvas>
+<canvas id="zonesCanvas"></canvas>
 <div id="vig"></div>
 
 <style>
 #hud{position:fixed;inset:0;display:none;pointer-events:none}
 body.playing #hud{display:block}
+body.tagging #hud>*:not(#xh){display:none!important}
 #top{position:absolute;top:calc(var(--st) + 14px);left:16px;right:16px;display:flex;align-items:center;gap:10px}
 #pause{pointer-events:auto;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);display:grid;place-items:center;background:var(--glass)}
-#timer{font-size:17px;text-shadow:0 1px 4px #0008}
+#timer{font-size:17px;text-shadow:0 1px 4px #0008;min-width:46px;font-variant-numeric:tabular-nums}
+#rect{min-width:30px;font-variant-numeric:tabular-nums}
+#rec{pointer-events:auto;display:flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,.35);font-size:14px}
+#rec i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+#rec.on{background:var(--acc);border-color:var(--acc)}
+#rec.on i{background:#fff;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:.2}}
 #score{margin-left:auto;font-size:17px;padding:2px 10px;border-radius:20px;background:var(--glass);text-shadow:0 1px 4px #0008}
 #score b{color:var(--gold)}
 #hint{position:absolute;top:calc(var(--st) + 62px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;letter-spacing:.08em;padding:3px 12px;border-radius:20px;background:rgba(0,0,0,.35);opacity:0;transition:opacity .25s}
@@ -56,9 +67,13 @@ body.playing #hud{display:block}
 #amw .tr{width:9px;background:repeating-linear-gradient(to top,rgba(255,255,255,.25) 0 5px,transparent 5px 8px)}
 #amw .tr i{border-radius:0;background:repeating-linear-gradient(to top,#fff 0 5px,transparent 5px 8px)}
 #amw .s{font-size:12px;color:var(--dim)}
-#reload{pointer-events:auto;margin-top:8px;width:34px;height:70px;border-radius:20px;background:rgba(0,0,0,.72);display:grid;place-items:center;font-size:18px}
+#wname{font-size:12px;color:rgba(255,255,255,.85);white-space:nowrap}
+.pil{pointer-events:auto;margin-top:6px;width:38px;border-radius:20px;background:rgba(0,0,0,.72);display:grid;place-items:center}
+#reload{height:52px;font-size:18px}
 #reload.go{animation:spin 1.6s linear}
 @keyframes spin{to{transform:rotate(360deg)}}
+#wpn{height:64px}
+#wpn svg{width:30px;height:auto}
 #lowam{position:absolute;right:20px;bottom:calc(var(--sb) + 138px);font-size:13px;color:var(--gold);letter-spacing:.06em;opacity:0}
 #lowam.on{opacity:1}
 #xh{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%);transition:transform .1s}
@@ -66,8 +81,10 @@ body.playing #hud{display:block}
 #xh i:nth-child(1){left:14px;top:0;width:2px;height:9px}#xh i:nth-child(2){left:14px;bottom:0;width:2px;height:9px}
 #xh i:nth-child(3){top:14px;left:0;height:2px;width:9px}#xh i:nth-child(4){top:14px;right:0;height:2px;width:9px}
 #xh i:nth-child(5){left:13px;top:13px;width:4px;height:4px;border-radius:50%}
-#xh.on i{background:var(--acc)}#xh.on{transform:translate(-50%,-50%) scale(.8)}
-body.aiming #xh{opacity:.0}
+#xh.on i{background:var(--acc)}#xh.on,#xh.head{transform:translate(-50%,-50%) scale(.8)}
+#xh.head i{background:var(--gold)}
+#xh.block i{background:#9aa0a6}
+body.aiming #xh{opacity:0}
 #hm{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%) rotate(45deg);opacity:0}
 #hm i{position:absolute;background:#fff}
 #hm i:nth-child(1){left:21px;top:0;width:2px;height:12px}#hm i:nth-child(2){left:21px;bottom:0;width:2px;height:12px}
@@ -75,7 +92,8 @@ body.aiming #xh{opacity:.0}
 #hm.hd i{background:var(--acc)}
 #hm.show{animation:hm .22s ease-out}
 @keyframes hm{0%{opacity:1;transform:translate(-50%,-50%) rotate(45deg) scale(1.3)}100%{opacity:0;transform:translate(-50%,-50%) rotate(45deg) scale(1)}}
-#gun{position:absolute;left:50%;top:0;width:min(58vw,300px);transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.35))}
+#gun{position:absolute;left:50%;top:0;width:min(58vw,300px);transform-origin:50% 0;display:none;filter:drop-shadow(0 -4px 14px rgba(0,0,0,.35))}
+body.svggun #gun{display:block}
 #gun svg{display:block;width:100%;height:auto}
 #flash{position:absolute;left:0;top:0;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:radial-gradient(circle,#fff 0,#ffe08a 18%,rgba(255,150,40,.7) 38%,transparent 68%);opacity:0;mix-blend-mode:screen}
 .rb{position:absolute;bottom:calc(var(--sb) + 30px);pointer-events:auto;border-radius:50%;border:2px solid rgba(255,255,255,.75);background:rgba(255,255,255,.08);display:grid;place-items:center;font-size:12px;letter-spacing:.08em;touch-action:none}
@@ -103,12 +121,13 @@ body.aiming #xh{opacity:.0}
   <div id="top">
     <button id="pause" aria-label="Меню"><svg width="12" height="14" viewBox="0 0 12 14"><rect width="4" height="14" rx="1" fill="#fff"/><rect x="8" width="4" height="14" rx="1" fill="#fff"/></svg></button>
     <span id="timer" class="r">03:00</span>
+    <button id="rec" class="r" aria-label="Запись видео"><i></i><span id="rect">REC</span></button>
     <span id="score" class="r" title="Убийства : смерти"><b id="sk">0</b> : <span id="sd">0</span></span>
   </div>
   <div id="hint" class="r"></div>
   <div id="enemy"><span id="elab" class="r">Соперник</span> <span id="ehpn" class="r">500</span><div class="bar"><i id="ehp"></i></div></div>
   <div id="hpw" class="side"><span id="hpn" class="n r">500</span><div class="tr"><i id="hpf" style="height:100%"></i></div></div>
-  <div id="amw" class="side"><span id="amn" class="n r">30</span><span id="ams" class="s r">/ 90</span><div class="tr"><i id="amf" style="height:100%"></i></div><button id="reload" aria-label="Перезарядка">↻</button></div>
+  <div id="amw" class="side"><span id="amn" class="n r">30</span><span id="ams" class="s r">/ 90</span><div class="tr"><i id="amf" style="height:100%"></i></div><span id="wname" class="r">АК-47</span><button id="reload" class="pil" aria-label="Перезарядка">↻</button><button id="wpn" class="pil" aria-label="Сменить оружие"></button></div>
   <div id="lowam" class="r">МАЛО ПАТРОНОВ</div>
   <div id="xh"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="hm"><i></i><i></i><i></i><i></i></div>
@@ -116,25 +135,8 @@ body.aiming #xh{opacity:.0}
   <div id="arrow"><span>➜</span>патроны</div>
   <div id="flash"></div>
   <div id="gun"><svg viewBox="0 0 240 300" aria-hidden="true">
-    <defs>
-      <linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#121417"/><stop offset=".48" stop-color="#3d434b"/><stop offset=".55" stop-color="#2a2e34"/><stop offset="1" stop-color="#0f1113"/></linearGradient>
-      <linearGradient id="gl" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#30353c"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient>
-      <linearGradient id="gv" x1="0" x2="1"><stop offset="0" stop-color="#1d2024"/><stop offset=".6" stop-color="#3a3e44"/><stop offset="1" stop-color="#16181b"/></linearGradient>
-    </defs>
-    <path d="M103 30V7q0-5 5-5h3v28z" fill="#1a1d21"/>
-    <path d="M137 30V7q0-5-5-5h-3v28z" fill="#1a1d21"/>
-    <rect x="116.5" y="0" width="7" height="32" rx="1.5" fill="#24282d"/>
-    <rect x="118" y="1" width="4" height="6" rx="1" fill="#ff7a1a"/>
-    <path d="M98 28h44l4 22H94z" fill="url(#gm)"/>
-    <path d="M90 48h60l22 124H68z" fill="url(#gm)"/>
-    <path d="M99 64h42M97 80h46M95 96h50M93 112h54M91 128h58" stroke="#08090a" stroke-width="3" opacity=".6"/>
-    <path d="M64 162h112l28 138H36z" fill="url(#gl)"/>
-    <path d="M104 150h32l3 24h-38z" fill="#0f1114"/>
-    <rect x="114" y="150" width="12" height="9" fill="#040506"/>
-    <path d="M152 190l26 5 10 66-27-3z" fill="#8cc3e3" opacity=".85"/>
-    <path d="M60 196l-14 70 22 2 10-68z" fill="#e88a3a" opacity=".55"/>
-    <path d="M36 300q-22-52 8-90 26-20 40 6l-10 84z" fill="url(#gv)"/>
-    <path d="M204 300q22-52-8-90-26-20-40 6l10 84z" fill="url(#gv)"/>
+    <defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#121417"/><stop offset=".48" stop-color="#3d434b"/><stop offset=".55" stop-color="#2a2e34"/><stop offset="1" stop-color="#0f1113"/></linearGradient><linearGradient id="gl2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#30353c"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient></defs>
+    <rect x="116.5" y="0" width="7" height="32" rx="1.5" fill="#24282d"/><path d="M98 28h44l4 22H94z" fill="url(#gm)"/><path d="M90 48h60l22 124H68z" fill="url(#gm)"/><path d="M64 162h112l28 138H36z" fill="url(#gl2)"/>
   </svg></div>
   <div id="fx"></div>
   <button id="aimb" class="rb r">ПРИЦЕЛ</button>
@@ -143,16 +145,37 @@ body.aiming #xh{opacity:.0}
 <div id="toast"></div>
 
 <style>
+#tag{position:fixed;left:0;right:0;bottom:0;z-index:12;display:none;padding:40px 20px calc(var(--sb) + 22px);background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.82) 30%);text-align:center}
+#tag.on{display:block}
+#tag h2{font:700 28px/1.1 Rajdhani,sans-serif;letter-spacing:.03em}
+#tag p{color:rgba(255,255,255,.8);font-size:14px;max-width:340px;margin:6px auto 0}
+#tag-sw{display:flex;justify-content:center;gap:8px;margin-top:10px;min-height:0}
+#tag-sw i{width:34px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.8)}
+#tag-st{color:var(--gold);font-size:14px;min-height:21px;margin-top:8px}
+#tag .col{margin:10px auto 0}
+</style>
+<section id="tag">
+  <h2 id="tag-h">Запомни соперника</h2>
+  <p>Наведи прицел на соперника так, чтобы были видны плечи и корпус, и нажми «Запомнить». Игра запомнит цвета его одежды и не будет засчитывать попадания по другим людям.</p>
+  <div id="tag-sw"></div>
+  <p id="tag-st" role="status"></p>
+  <div class="col">
+    <button id="b-tag" class="btn">Запомнить</button>
+    <button id="b-skip" class="btn ghost">Пропустить — цель любой человек</button>
+  </div>
+</section>
+
+<style>
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--st) + 24px) 22px calc(var(--sb) + 24px);overflow-y:auto;touch-action:pan-y;z-index:20}
 .screen.on{display:flex}
 #menu{background:radial-gradient(120% 70% at 50% 0%,#3a0d10 0%,#140809 55%,#0b0d10 100%);justify-content:flex-start}
-.poster{width:min(78vw,300px);margin-top:4vh}
+.poster{width:min(78vw,300px);margin-top:3vh}
 .poster svg{width:100%;height:auto;display:block}
 h1{font:700 52px/1.05 Rajdhani,sans-serif;letter-spacing:.04em;margin-top:8px;text-align:center}
 h1 span{color:var(--acc)}
 .tag{color:var(--dim);text-align:center;max-width:330px;font-size:15px;margin-top:6px}
 .col{width:min(100%,360px);display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.btn{height:54px;border-radius:14px;font:700 19px Rajdhani,sans-serif;letter-spacing:.05em;background:var(--acc);color:#fff;box-shadow:0 6px 24px rgba(255,59,59,.3)}
+.btn{min-height:54px;border-radius:14px;font:700 19px Rajdhani,sans-serif;letter-spacing:.05em;background:var(--acc);color:#fff;box-shadow:0 6px 24px rgba(255,59,59,.3);padding:0 14px}
 .btn.ghost{background:rgba(255,255,255,.08);box-shadow:none;border:1px solid rgba(255,255,255,.18)}
 .btn:disabled{opacity:.5}
 .btn:focus-visible,#code-in:focus-visible{outline:2px solid #fff;outline-offset:2px}
@@ -172,9 +195,9 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
 .dots::after{content:'';animation:dots 1.2s steps(4) infinite}
 @keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 #pm{background:rgba(5,6,8,.82)}
-#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:15;background:rgba(0,0,0,.25)}
+#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:15;background:rgba(0,0,0,.25);overflow-y:auto}
 #ov.on{display:flex}
-#ov.dark{background:rgba(6,7,9,.86)}
+#ov.dark{background:rgba(6,7,9,.88)}
 .big{font:700 44px/1.05 Rajdhani,sans-serif;letter-spacing:.04em}
 .red{color:var(--acc)}.gold{color:var(--gold)}
 .cnt{font:700 120px/1 Rajdhani,sans-serif;text-shadow:0 4px 24px #000c}
@@ -182,6 +205,10 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
 .res div{display:flex;flex-direction:column;align-items:center}
 .res b{font:700 40px/1 Rajdhani,sans-serif}
 .res span{font-size:13px;color:var(--dim)}
+#recbox{width:min(100%,360px);margin-top:14px}
+#recbox video{width:100%;max-height:34vh;border-radius:14px;background:#000;object-fit:contain}
+#recbox .row{display:flex;gap:10px;margin-top:10px}
+#recbox .btn{flex:1;min-height:48px;font-size:17px}
 </style>
 
 <section id="menu" class="screen on">
@@ -193,14 +220,13 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
     <path d="M62 170h176" stroke="#cfc7bb" stroke-width="3"/>
     <circle cx="150" cy="96" r="20" fill="#1b1d21"/>
     <path d="M114 150q4-30 36-32 32 2 36 32z" fill="#1b1d21"/>
-    <rect x="132" y="104" width="13" height="20" rx="3" fill="#333a42"/>
     <circle cx="150" cy="104" r="58" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>
     <path d="M150 34v34M150 140v34M80 104h34M186 104h34" stroke="#fff" stroke-width="2.5"/>
     <circle cx="150" cy="96" r="4" fill="#ff3b3b"/>
     <text x="182" y="74" font-family="Rajdhani,sans-serif" font-weight="700" font-size="26" fill="#ffd23f">108</text>
   </svg></div>
   <h1>AR <span>ДУЭЛЬ</span></h1>
-  <p class="tag">Перестрелка в реальной комнате через камеру телефона. Два игрока, два телефона, одна квартира.</p>
+  <p class="tag">Перестрелка в реальной комнате через камеру телефона. Автомат, пистолет, запись матча для Reels.</p>
   <div class="col">
     <button id="b-host" class="btn">Создать комнату</button>
     <div class="join"><input id="code-in" inputmode="numeric" maxlength="4" placeholder="Код комнаты" autocomplete="off"><button id="b-join" class="btn ghost">Войти</button></div>
@@ -210,16 +236,16 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
   <details>
     <summary>Как играть</summary>
     <ul>
-      <li>Один создаёт комнату, второй вводит 4-значный код. Оба держат телефон камерой вперёд.</li>
-      <li>Наведи прицел на соперника — когда он краснеет, ИИ видит человека. Жми и держи «Огонь».</li>
-      <li>Голова — 108 урона, тело — 36. Издалека урон в 3 раза меньше. У каждого 500 HP.</li>
-      <li>«Прицел» приближает картинку и убирает разброс пуль.</li>
-      <li>Кончились запасные патроны — опусти телефон к полу и найди ящик, нажми на него.</li>
-      <li>Убили — через 5 секунд возрождение с 3-секундным щитом. Матч 3 минуты, побеждает тот, у кого больше убийств.</li>
-      <li>В кадре должен быть только соперник: игра считает целью любого человека.</li>
+      <li>Один создаёт комнату, второй вводит 4-значный код.</li>
+      <li>Перед боем каждый наводит камеру на соперника и жмёт «Запомнить» — игра запоминает его одежду и не засчитывает попадания по другим людям.</li>
+      <li>Прицел жёлтый — ты на голове, красный — на корпусе или руках/ногах, серый — это не соперник.</li>
+      <li>Урон АК-47: голова 108, корпус 36, руки и ноги 24. Пистолет: 84 / 28 / 18. Издалека урон меньше.</li>
+      <li>Кнопка справа под патронами меняет автомат на пистолет. «Прицел» — стрельба через мушку, без разброса.</li>
+      <li>REC сверху записывает бой с прицелом и цифрами урона — видео можно сразу отправить в Instagram или Telegram.</li>
+      <li>Кончились патроны — найди ящик на полу и нажми на него. Матч 3 минуты, побеждает тот, у кого больше убийств.</li>
     </ul>
   </details>
-  <p class="note">Прототип. Нужен интернет и https-ссылка. Играйте там, где нечего уронить и разбить.</p>
+  <p class="note">Прототип v2. Нужен интернет и https-ссылка. Играйте там, где нечего уронить и разбить.</p>
 </section>
 
 <section id="lobby" class="screen">
@@ -235,6 +261,7 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
   <p class="lab" id="pmnote">В дуэли бой не останавливается</p>
   <div class="col">
     <button id="b-resume" class="btn">Продолжить</button>
+    <button id="b-zones" class="btn ghost">Зоны попадания: показать</button>
     <button id="b-sound" class="btn ghost">Звук: вкл</button>
     <button id="b-exit" class="btn ghost">Выйти в меню</button>
   </div>
@@ -242,428 +269,6 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
 
 <div id="ov"></div>
 
-<script>
-{
-const $ = id => document.getElementById(id);
-const Q = new URLSearchParams(location.search);
-const LIBS = Object.assign({
-  tf: 'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js',
-  coco: 'https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js',
-  peer: 'https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js'
-}, window.AR_LIBS || {});
-const MAXHP = 500, MAG = 30, ZOOM = 1.6, PFX = 'arduel-x7-';
-const DMG = { body: 36, head: 108 };
-
-const cam = $('cam'), gun = $('gun'), flash = $('flash'), fx = $('fx');
-const S = { mode: null, state: 'menu', hp: MAXHP, mag: MAG, res: 90, kills: 0, deaths: 0, ehp: MAXHP, aim: false, reloading: false, dead: false, shield: 0, t0: 0, dur: 180, shots: 0, hits: 0 };
-let model = null, persons = [], lastSeen = 0, peer = null, conn = null, sound = true, busy = false, loops = false;
-let timers = [], fireTimer = null, flashUntil = 0, kick = 0, shakeUntil = 0, nextCrate = 0, gunY = null, lastLeft = -1;
-const crates = [];
-
-/* ---------- libraries ---------- */
-const loadJS = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error('load ' + src)); document.head.appendChild(s); });
-const aiLibs = window.AR_FAKE_MODEL ? Promise.resolve() : loadJS(LIBS.tf).then(() => loadJS(LIBS.coco));
-aiLibs.catch(() => {});
-const peerLib = loadJS(LIBS.peer);
-peerLib.catch(() => {});
-
-/* ---------- ui helpers ---------- */
-const setSt = t => { $('st').textContent = t; };
-function showScreen(id) { for (const s of document.querySelectorAll('.screen')) s.classList.toggle('on', s.id === id); }
-function showOv(html, dark) { const o = $('ov'); o.innerHTML = html; o.className = 'on' + (dark ? ' dark' : ''); }
-function hideOv() { $('ov').className = ''; $('ov').innerHTML = ''; }
-let toastT = 0;
-function toast(t, ms = 2200) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('on'), ms); }
-function retrig(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-function banner(t) { const b = $('ban'); b.textContent = t; retrig(b, 'show'); }
-function clearTimers() { timers.forEach(clearInterval); timers = []; stopFire(); }
-const later = (fn, ms) => { const id = setTimeout(fn, ms); timers.push(id); return id; };
-const every = (fn, ms) => { const id = setInterval(fn, ms); timers.push(id); return id; };
-const mmss = s => { s = Math.max(0, Math.ceil(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
-
-/* ---------- sound (synthesized) ---------- */
-let ac = null, noise = null;
-function initAudio() {
-  try {
-    if (!ac) {
-      ac = new (window.AudioContext || window.webkitAudioContext)();
-      noise = ac.createBuffer(1, ac.sampleRate * 0.4, ac.sampleRate);
-      const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    }
-    ac.resume();
-  } catch (e) {}
-}
-function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
-function tone(f1, f2, dur, type = 'sine', vol = .2) {
-  if (!ac || !sound) return; const t = ac.currentTime, o = ac.createOscillator(), g = ac.createGain();
-  o.type = type; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
-  env(g, t, .005, vol, dur); o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + .05);
-}
-function burst(cut1, cut2, dur, vol) {
-  if (!ac || !sound) return; const t = ac.currentTime, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-  s.buffer = noise; f.type = 'lowpass'; f.frequency.setValueAtTime(cut1, t); f.frequency.exponentialRampToValueAtTime(cut2, t + dur);
-  env(g, t, .003, vol, dur); s.connect(f).connect(g).connect(ac.destination); s.start(t); s.stop(t + dur + .05);
-}
-const sfx = {
-  shot() { burst(3200, 300, .16, .9); tone(140, 45, .12, 'sine', .5); },
-  empty() { tone(1100, 900, .03, 'square', .12); },
-  hit() { tone(1500, 1400, .05, 'square', .12); },
-  head() { tone(1900, 1800, .07, 'square', .16); tone(2600, 2500, .06, 'square', .08); },
-  hurt() { tone(170, 55, .28, 'sawtooth', .28); burst(900, 120, .22, .5); },
-  reload() { tone(700, 600, .04, 'square', .12); later(() => tone(500, 420, .05, 'square', .14), 700); later(() => tone(900, 800, .04, 'square', .14), 1350); },
-  pick() { tone(660, 660, .08, 'triangle', .25); later(() => tone(990, 990, .12, 'triangle', .25), 90); },
-  beep(hi) { tone(hi ? 1320 : 880, hi ? 1320 : 880, hi ? .35 : .12, 'triangle', .25); },
-  kill() { tone(520, 520, .1, 'triangle', .3); later(() => tone(780, 780, .1, 'triangle', .3), 110); later(() => tone(1040, 1040, .22, 'triangle', .3), 220); }
-};
-const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
-
-/* ---------- device: camera, orientation, wake lock ---------- */
-async function startCam() {
-  if (cam.srcObject) return;
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw Object.assign(new Error('nocam'), { name: 'NoCam' });
-  const st = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
-  cam.srcObject = st;
-  try { await cam.play(); } catch (e) {}
-  if (cam.readyState < 2) await new Promise(r => cam.addEventListener('loadeddata', r, { once: true }));
-}
-function camErr(e) {
-  if (!window.isSecureContext) return 'Камера работает только по https-ссылке. Открой игру через https.';
-  if (e && e.name === 'NotAllowedError') return 'Нужен доступ к камере: разреши его в настройках браузера и обнови страницу.';
-  if (e && e.name === 'NoCam') return 'Этот браузер не даёт доступ к камере. Открой в Chrome или Safari.';
-  return 'Камера недоступна' + (e && e.name ? ' (' + e.name + ')' : '');
-}
-let ori = null, oriOK = false, oriBound = false;
-function startOri() {
-  const bind = () => { if (oriBound) return; oriBound = true; addEventListener('deviceorientation', e => { if (e.alpha == null) return; ori = e; oriOK = true; }); };
-  try {
-    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
-      return DeviceOrientationEvent.requestPermission().then(p => { if (p === 'granted') bind(); }).catch(() => {});
-    }
-  } catch (e) {}
-  bind(); return Promise.resolve();
-}
-function camDir() {
-  if (!ori) return null; const d = Math.PI / 180;
-  const a = ori.alpha * d, b = ori.beta * d, g = (ori.gamma || 0) * d;
-  const cX = Math.cos(b), sX = Math.sin(b), cY = Math.cos(g), sY = Math.sin(g), cZ = Math.cos(a), sZ = Math.sin(a);
-  const x = -(cY * sZ * sX + cZ * sY), y = -(sZ * sY - cZ * cY * sX), z = -cX * cY;
-  return { yaw: Math.atan2(x, y) / d, pitch: Math.asin(Math.max(-1, Math.min(1, z))) / d };
-}
-let lock = null;
-async function wake() { try { if (navigator.wakeLock && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); } } catch (e) {} }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && S.state !== 'menu') wake(); });
-
-/* ---------- AI person detection ---------- */
-async function loadModel() {
-  if (model) return model;
-  if (window.AR_FAKE_MODEL) { model = window.AR_FAKE_MODEL; return model; }
-  await aiLibs;
-  try { await tf.setBackend('webgl'); } catch (e) {}
-  await tf.ready();
-  model = await cocoSsd.load({ base: 'lite_mobilenet_v2' });
-  try { await model.detect(cam, 1, .5); } catch (e) {}
-  return model;
-}
-let detBusy = false;
-async function detLoop() {
-  if (S.state !== 'menu' && !detBusy && model && cam.readyState >= 2) {
-    detBusy = true;
-    try {
-      const p = await model.detect(cam, 6, 0.5);
-      persons = p.filter(o => o.class === 'person');
-      if (persons.length) lastSeen = performance.now();
-    } catch (e) {}
-    detBusy = false;
-  }
-  requestAnimationFrame(detLoop);
-}
-function vScale() { const vw = cam.videoWidth || 1280, vh = cam.videoHeight || 720; return Math.max(innerWidth / vw, innerHeight / vh) * (S.aim ? ZOOM : 1); }
-function probe(ox, oy) {
-  const vw = cam.videoWidth, vh = cam.videoHeight; if (!vw) return null;
-  const s = vScale(), x = vw / 2 + ox / s, y = vh / 2 + oy / s;
-  let best = null;
-  for (const p of persons) { const [bx, by, bw, bh] = p.bbox; if (x >= bx && x <= bx + bw && y >= by && y <= by + bh && (!best || bh > best.bbox[3])) best = p; }
-  if (!best) return null;
-  return { head: y < best.bbox[1] + best.bbox[3] * 0.2, far: best.bbox[3] < vh * 0.3 };
-}
-
-/* ---------- HUD ---------- */
-function updHud() {
-  $('hpn').textContent = S.hp; $('hpf').style.height = (S.hp / MAXHP * 100) + '%';
-  $('hpw').classList.toggle('crit', S.hp <= 150);
-  $('low').style.opacity = S.state === 'play' && S.hp <= 150 && !S.dead ? (1 - S.hp / 150) * .7 + .3 : 0;
-  $('amn').textContent = S.mag; $('ams').textContent = '/ ' + S.res; $('amf').style.height = (S.mag / MAG * 100) + '%';
-  $('lowam').classList.toggle('on', S.mag <= 8 && !S.reloading);
-  $('ehpn').textContent = S.ehp; $('ehp').style.width = (S.ehp / MAXHP * 100) + '%';
-  $('elab').textContent = S.mode === 'solo' ? 'Цель' : 'Соперник';
-  $('sk').textContent = S.kills; $('sd').textContent = S.deaths;
-}
-let hintNow = '';
-function setHint(t) { if (t === hintNow) return; hintNow = t; const h = $('hint'); if (t) h.textContent = t; h.classList.toggle('on', !!t); }
-function dmgNum(d, head, ox, oy) {
-  const el = document.createElement('div'); el.className = 'dn' + (head ? ' hd' : ''); el.textContent = d;
-  el.style.left = (innerWidth / 2 + ox + (Math.random() * 40 - 20)) + 'px'; el.style.top = (innerHeight / 2 + oy - 34) + 'px';
-  fx.appendChild(el); el.addEventListener('animationend', () => el.remove());
-}
-function applyAim() { document.documentElement.style.setProperty('--z', S.aim ? ZOOM : 1); $('aimb').classList.toggle('on', S.aim); document.body.classList.toggle('aiming', S.aim); }
-
-/* ---------- shooting ---------- */
-function fireOnce() {
-  if (S.state !== 'play' || S.dead || S.reloading) return;
-  if (S.mag <= 0) { sfx.empty(); if (S.res > 0) reload(); else { toast('Нет патронов — ищи ящик на полу'); stopFire(); } return; }
-  S.mag--; S.shots++; sfx.shot(); flashUntil = performance.now() + 55; kick = 1;
-  const sp = S.aim ? 0 : 24, ox = (Math.random() * 2 - 1) * sp, oy = (Math.random() * 2 - 1) * sp;
-  const r = probe(ox, oy);
-  if (r) {
-    let d = r.head ? DMG.head : DMG.body; if (r.far) d = Math.round(d / 3);
-    S.hits++; dmgNum(d, r.head, ox, oy);
-    const hm = $('hm'); hm.classList.toggle('hd', r.head); retrig(hm, 'show');
-    r.head ? sfx.head() : sfx.hit();
-    if (S.mode === 'solo') {
-      S.ehp = Math.max(0, S.ehp - d);
-      if (S.ehp <= 0) { S.kills++; banner('ЦЕЛЬ УНИЧТОЖЕНА'); sfx.kill(); S.ehp = MAXHP; }
-    } else send({ t: 'hit', d, h: r.head });
-  }
-  if (S.mag === 0 && S.res > 0) later(reload, 250);
-  updHud();
-}
-function startFire() { if (fireTimer) return; $('fire').classList.add('hold'); fireOnce(); fireTimer = setInterval(fireOnce, 115); }
-function stopFire() { clearInterval(fireTimer); fireTimer = null; $('fire').classList.remove('hold'); }
-function reload() {
-  if (S.reloading || S.mag >= MAG || S.res <= 0 || S.dead || S.state !== 'play') { if (S.res <= 0 && S.state === 'play') toast('Запасных патронов нет — ищи ящик на полу'); return; }
-  S.reloading = true; sfx.reload(); retrig($('reload'), 'go'); updHud();
-  later(() => { const n = Math.min(MAG - S.mag, S.res); S.mag += n; S.res -= n; S.reloading = false; updHud(); }, 1600);
-}
-
-/* ---------- ammo crates ---------- */
-const CRATE = '<svg viewBox="0 0 80 62"><path d="M6 18 40 6l34 12v28L40 58 6 46z" fill="#59632a"/><path d="M6 18l34 12 34-12M40 30v28" fill="none" stroke="#2f3414" stroke-width="3"/><path d="M40 30 74 18v28L40 58z" fill="#000" opacity=".18"/><g fill="#ffcf3a"><rect x="13" y="29" width="5" height="13" rx="2"/><rect x="21" y="32" width="5" height="13" rx="2"/><rect x="29" y="35" width="5" height="13" rx="2"/></g></svg><b>+60 патронов</b>';
-function spawnCrate() {
-  const el = document.createElement('button'); el.className = 'crate'; el.innerHTML = CRATE; el.setAttribute('aria-label', 'Подобрать патроны');
-  const c = { el }; const d = camDir();
-  if (d && oriOK) { c.yaw = d.yaw + (Math.random() < .5 ? -1 : 1) * (35 + Math.random() * 70); c.pitch = -38 - Math.random() * 18; }
-  else { c.fixed = true; c.x = .22 + Math.random() * .56; c.y = .42 + Math.random() * .1; }
-  el.addEventListener('pointerdown', e => { e.stopPropagation(); pick(c); });
-  fx.appendChild(el); crates.push(c);
-  toast(c.fixed ? 'Появились патроны — нажми на ящик' : 'На полу появились патроны — найди ящик');
-}
-function pick(c) {
-  if (S.state !== 'play' || S.dead) return;
-  const i = crates.indexOf(c); if (i < 0) return; crates.splice(i, 1); c.el.remove();
-  S.res += 60; sfx.pick(); toast('+60 патронов', 1200); nextCrate = performance.now() + 6000;
-  if (S.mag === 0) reload(); updHud();
-}
-function clearCrates() { crates.forEach(c => c.el.remove()); crates.length = 0; $('arrow').style.display = 'none'; }
-function placeCrates(W, H) {
-  const d = camDir(), vf = 62 / (S.aim ? ZOOM : 1), hf = vf * W / H; let off = null;
-  for (const c of crates) {
-    let x, y;
-    if (c.fixed || !d) { x = (c.x ?? .5) * W; y = (c.y ?? .65) * H; }
-    else { const dy = ((c.yaw - d.yaw + 540) % 360) - 180; x = W / 2 + dy / hf * W; y = H / 2 - (c.pitch - d.pitch) / vf * H; }
-    const vis = x > -50 && x < W + 50 && y > -50 && y < H + 50;
-    c.el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`; c.el.style.display = vis ? '' : 'none';
-    if (!vis) off = { x, y };
-  }
-  const ar = $('arrow');
-  if (off && S.state === 'play') {
-    const ang = Math.atan2(off.y - H / 2, off.x - W / 2), rx = W / 2 - 60, ry = H / 2 - 150;
-    ar.style.display = 'block';
-    ar.style.transform = `translate(${W / 2 + Math.cos(ang) * rx}px,${H / 2 + Math.sin(ang) * ry}px) translate(-50%,-50%)`;
-    ar.firstChild.style.transform = `rotate(${ang}rad)`;
-  } else ar.style.display = 'none';
-}
-
-/* ---------- damage taken, death ---------- */
-function takeHit(d, head) {
-  if (S.state !== 'play' || S.dead || performance.now() < S.shield) return false;
-  S.hp = Math.max(0, S.hp - d); retrig($('vig'), 'show'); sfx.hurt(); buzz(head ? [80, 40, 80] : 60); shakeUntil = performance.now() + 250;
-  if (S.hp <= 0) die();
-  updHud(); return true;
-}
-function die() {
-  S.dead = true; S.deaths++; stopFire(); S.aim = false; applyAim();
-  let n = 5; const msg = () => showOv(`<div class="big red">Тебя подстрелили</div><div class="cnt r">${n}</div><p class="lab">Возрождение</p>`, true);
-  msg(); const iv = every(() => { n--; if (n <= 0) { clearInterval(iv); respawn(); } else msg(); }, 1000);
-}
-function respawn() {
-  if (S.state !== 'play') return;
-  S.dead = false; S.hp = MAXHP; S.shield = performance.now() + 3000; hideOv(); updHud();
-  send({ t: 'hp', hp: S.hp }); toast('Щит на 3 секунды');
-}
-
-/* ---------- match flow ---------- */
-function startMatch() {
-  clearTimers(); clearCrates();
-  Object.assign(S, { state: 'count', hp: MAXHP, mag: MAG, res: 90, kills: 0, deaths: 0, ehp: MAXHP, aim: false, reloading: false, dead: false, shots: 0, hits: 0, dur: S.mode === 'solo' ? 60 : 180 });
-  applyAim(); showScreen(null); document.body.classList.add('playing'); wake(); updHud();
-  $('timer').textContent = mmss(S.dur);
-  let n = 3; const show = () => showOv(`<div class="cnt r">${n}</div><p class="lab">${S.mode === 'solo' ? 'Тренировка 60 секунд' : 'Дуэль 3 минуты'}</p>`);
-  show(); sfx.beep();
-  every(() => {
-    n--;
-    if (n > 0) { show(); sfx.beep(); return; }
-    clearTimers(); hideOv(); sfx.beep(true);
-    S.state = 'play'; S.t0 = performance.now(); S.shield = S.t0 + 1000; nextCrate = 0;
-    toast(S.mode === 'solo' ? 'Наведи прицел на человека и жми «Огонь»' : 'Бой! Найди соперника');
-  }, 1000);
-}
-function endMatch() {
-  if (S.state === 'end') return;
-  S.state = 'end'; clearTimers(); clearCrates(); S.aim = false; applyAim(); updHud();
-  const acc = S.shots ? Math.round(S.hits / S.shots * 100) : 0;
-  let head, stats;
-  if (S.mode === 'solo') {
-    head = '<div class="big">Тренировка окончена</div>';
-    stats = `<div class="res"><div><b class="gold">${S.kills}</b><span>целей</span></div><div><b>${S.hits}</b><span>попаданий</span></div><div><b>${acc}%</b><span>точность</span></div></div>`;
-  } else {
-    const w = S.kills > S.deaths ? 1 : S.kills < S.deaths ? -1 : 0;
-    head = `<div class="big ${w > 0 ? 'gold' : w < 0 ? 'red' : ''}">${w > 0 ? 'ПОБЕДА' : w < 0 ? 'ПОРАЖЕНИЕ' : 'НИЧЬЯ'}</div>`;
-    stats = `<div class="res"><div><b class="gold">${S.kills}</b><span>убийств</span></div><div><b>${S.deaths}</b><span>смертей</span></div><div><b>${acc}%</b><span>точность</span></div></div>`;
-  }
-  showOv(head + stats + `<div class="col"><button class="btn" id="b-again">${S.mode === 'solo' ? 'Ещё раз' : 'Реванш'}</button><button class="btn ghost" id="b-menu">В меню</button></div>`, true);
-  $('b-again').onclick = () => { if (S.mode !== 'solo') send({ t: 'again' }); startMatch(); };
-  $('b-menu').onclick = toMenu;
-}
-function toMenu() {
-  clearTimers(); clearCrates(); S.state = 'menu'; S.aim = false; applyAim();
-  document.body.classList.remove('playing'); hideOv(); showScreen('menu'); setHint('');
-  $('low').style.opacity = 0;
-  const c = conn, p = peer; conn = null; peer = null;
-  try { c && c.close(); } catch (e) {} try { p && p.destroy(); } catch (e) {}
-}
-
-/* ---------- network (PeerJS, WebRTC) ---------- */
-function peerOpts() { const h = Q.get('peerhost'); return h ? { host: h, port: +(Q.get('peerport') || 9000), path: '/', secure: false, debug: 1 } : { debug: 1 }; }
-const send = m => { try { if (conn && conn.open) conn.send(m); } catch (e) {} };
-function netErr(e) {
-  const t = e && e.type;
-  const m = t === 'peer-unavailable' ? 'Комната не найдена. Проверь код.' : (t === 'network' || t === 'server-error' || t === 'socket-error' || t === 'socket-closed') ? 'Нет связи с сервером комнат. Проверь интернет.' : 'Ошибка соединения: ' + (t || e);
-  if (S.state === 'menu') { showScreen('menu'); setSt(m); try { peer && peer.destroy(); } catch (x) {} peer = null; conn = null; }
-  else toast(m, 3000);
-}
-function bind(c) {
-  conn = c;
-  c.on('data', onMsg);
-  c.on('close', () => { if (conn !== c) return; conn = null; if (S.state !== 'menu') { clearTimers(); S.state = 'end'; showOv('<div class="big">Соперник отключился</div><div class="col"><button class="btn" id="b-menu2">В меню</button></div>', true); $('b-menu2').onclick = toMenu; } });
-  c.on('error', () => {});
-}
-function onMsg(m) {
-  if (!m || !m.t) return;
-  if (m.t === 'start' || m.t === 'again') { S.mode = 'duel'; startMatch(); }
-  else if (m.t === 'hit') { const ok = takeHit(+m.d || 0, !!m.h); send({ t: 'hp', hp: S.hp, dead: ok && S.hp <= 0 }); }
-  else if (m.t === 'hp') { S.ehp = Math.max(0, +m.hp || 0); if (m.dead) { S.kills++; banner('СОПЕРНИК ВЫБЫЛ'); sfx.kill(); buzz(120); } updHud(); }
-}
-async function hostRoom() {
-  if (!(await prepare())) return;
-  try { await peerLib; } catch (e) { setSt('Не загрузился сетевой модуль. Проверь интернет.'); return; }
-  S.mode = 'duel'; S.state = 'menu'; showScreen('lobby'); $('code').textContent = '····'; $('lst').textContent = 'Создаю комнату';
-  const open = () => {
-    const code = String(1000 + Math.floor(Math.random() * 9000));
-    const p = peer = new Peer(PFX + code, peerOpts());
-    p.on('open', () => { $('code').textContent = code; $('lst').textContent = 'Ждём соперника'; });
-    p.on('connection', c => {
-      if (conn && conn.open) { c.close(); return; }
-      bind(c); c.on('open', () => { send({ t: 'start' }); startMatch(); });
-    });
-    p.on('error', e => { if (e.type === 'unavailable-id') { p.destroy(); open(); } else netErr(e); });
-  };
-  open();
-}
-async function joinRoom() {
-  const code = $('code-in').value.replace(/\D/g, '');
-  if (code.length !== 4) { setSt('Введи 4 цифры кода комнаты'); $('code-in').focus(); return; }
-  if (!(await prepare())) return;
-  try { await peerLib; } catch (e) { setSt('Не загрузился сетевой модуль. Проверь интернет.'); return; }
-  S.mode = 'duel'; S.state = 'menu'; showScreen('lobby'); $('code').textContent = code; $('lst').textContent = 'Подключаюсь';
-  const p = peer = new Peer(undefined, peerOpts());
-  p.on('open', () => { const c = p.connect(PFX + code, { reliable: true }); bind(c); c.on('open', () => { $('lst').textContent = 'Подключено, старт'; }); });
-  p.on('error', netErr);
-  setTimeout(() => { if (peer === p && !(conn && conn.open) && S.state === 'menu') netErr({ type: 'peer-unavailable' }); }, 15000);
-}
-async function solo() {
-  if (!(await prepare())) return;
-  S.mode = 'solo'; startMatch();
-}
-
-/* ---------- prepare: permissions + model (runs inside the tap) ---------- */
-async function prepare() {
-  if (busy) return false; busy = true;
-  document.querySelectorAll('#menu .btn').forEach(b => b.disabled = true);
-  initAudio();
-  try { const r = document.documentElement.requestFullscreen; r && r.call(document.documentElement, { navigationUI: 'hide' }).catch(() => {}); } catch (e) {}
-  const oriP = startOri();
-  let ok = false;
-  try {
-    setSt('Включаю камеру…');
-    await oriP; await startCam();
-    setSt(model ? '' : 'Загружаю ИИ-модель… в первый раз до 20 секунд');
-    try { await loadModel(); ok = true; setSt(''); }
-    catch (e) { setSt('Не загрузилась модель распознавания. Проверь интернет и обнови страницу.'); }
-  } catch (e) { setSt(camErr(e)); }
-  busy = false; document.querySelectorAll('#menu .btn').forEach(b => b.disabled = false);
-  if (ok && !loops) { loops = true; requestAnimationFrame(frame); detLoop(); }
-  return ok;
-}
-
-/* ---------- main loop ---------- */
-function frame(t) {
-  requestAnimationFrame(frame);
-  const W = innerWidth, H = innerHeight;
-  if (S.state === 'menu') return;
-  const play = S.state === 'play';
-  if (play) {
-    const left = S.dur - (t - S.t0) / 1000, sec = Math.ceil(left);
-    if (sec !== lastLeft) { lastLeft = sec; $('timer').textContent = mmss(left); }
-    if (left <= 0) { endMatch(); return; }
-    if (!crates.length && S.res <= MAG && t > nextCrate) spawnCrate();
-  }
-  $('xh').classList.toggle('on', play && !S.dead && !!probe(0, 0));
-  const lost = !persons.length && t - lastSeen > 1200;
-  setHint(!play || S.dead ? '' : (S.mag + S.res === 0) ? 'ИЩИ ПАТРОНЫ НА ПОЛУ' : lost ? (S.mode === 'solo' ? 'НАЙДИ ЧЕЛОВЕКА В КАДРЕ' : 'ДЕРЖИ СОПЕРНИКА В КАДРЕ') : S.reloading ? 'ПЕРЕЗАРЯДКА' : '');
-  // gun
-  const gw = gun.offsetWidth || 220, gh = gw * 1.25;
-  let target = S.aim ? H / 2 + 2 : H - gh * 0.8;
-  if (S.reloading) target += gh * 0.35;
-  if (S.dead || !play && S.state !== 'count') target = H + 20;
-  gunY = gunY == null ? target : gunY + (target - gunY) * 0.25;
-  kick *= 0.72;
-  const sc = S.aim ? Math.max(1.1, (H / 2 + 12) / gh) : 1, rot = (S.reloading ? 14 : 0) - kick * 3;
-  const gy = gunY + kick * 16;
-  gun.style.transform = `translate(-50%,${gy}px) scale(${sc}) rotate(${rot}deg)`;
-  flash.style.opacity = t < flashUntil ? 1 : 0;
-  if (t < flashUntil) flash.style.transform = `translate(${W / 2}px,${gy - 6}px) rotate(${Math.random() * 90}deg) scale(${.8 + Math.random() * .5})`;
-  // shake
-  const root = document.documentElement.style;
-  if (t < shakeUntil) { root.setProperty('--sx', (Math.random() * 12 - 6) + 'px'); root.setProperty('--sy', (Math.random() * 12 - 6) + 'px'); }
-  else { root.setProperty('--sx', '0px'); root.setProperty('--sy', '0px'); }
-  placeCrates(W, H);
-}
-
-/* ---------- controls ---------- */
-const fireB = $('fire');
-fireB.addEventListener('pointerdown', e => { e.preventDefault(); try { fireB.setPointerCapture(e.pointerId); } catch (x) {} startFire(); });
-['pointerup', 'pointercancel', 'lostpointercapture'].forEach(n => fireB.addEventListener(n, stopFire));
-$('aimb').addEventListener('pointerdown', e => { e.preventDefault(); if (S.state !== 'play' || S.dead) return; S.aim = !S.aim; applyAim(); });
-$('reload').addEventListener('pointerdown', e => { e.preventDefault(); reload(); });
-$('pause').addEventListener('click', () => { stopFire(); $('pmnote').style.display = S.mode === 'solo' ? 'none' : ''; showScreen('pm'); });
-$('b-resume').addEventListener('click', () => showScreen(null));
-$('b-sound').addEventListener('click', () => { sound = !sound; $('b-sound').textContent = 'Звук: ' + (sound ? 'вкл' : 'выкл'); });
-$('b-exit').addEventListener('click', toMenu);
-$('b-host').addEventListener('click', hostRoom);
-$('b-join').addEventListener('click', joinRoom);
-$('b-solo').addEventListener('click', solo);
-$('b-cancel').addEventListener('click', toMenu);
-$('code-in').addEventListener('input', e => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 4); });
-$('code-in').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom(); });
-addEventListener('keydown', e => {
-  if (S.state !== 'play' || e.repeat) return;
-  if (e.code === 'Space') { e.preventDefault(); startFire(); }
-  if (e.code === 'KeyA') { S.aim = !S.aim; applyAim(); }
-  if (e.code === 'KeyR') reload();
-});
-addEventListener('keyup', e => { if (e.code === 'Space') stopFire(); });
-document.addEventListener('contextmenu', e => e.preventDefault());
-window.ARDuel = { S, onMsg, takeHit, get persons() { return persons; } };
-}
-</script>
+<script type="module" src="js/main.js?v=2"></script>
 </body>
 </html>
