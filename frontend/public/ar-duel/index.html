@@ -24,10 +24,11 @@ button{cursor:pointer}
 
 <style>
 #cam{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;background:#000;transform:translate(var(--sx),var(--sy)) scale(var(--z));transition:transform .16s ease-out}
-#gunCanvas,#zonesCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#gunCanvas,#zonesCanvas,#fxCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
 #zonesCanvas{display:none}body.zones #zonesCanvas{display:block}
 #vig{position:fixed;inset:0;pointer-events:none;opacity:0;box-shadow:inset 0 0 140px 50px rgba(255,20,20,.85)}
 #vig.show{animation:vig .45s ease-out}
+#vig.blue{box-shadow:inset 0 0 140px 50px rgba(60,140,255,.85)}#vig.green{box-shadow:inset 0 0 140px 50px rgba(60,230,120,.75)}#vig.white{box-shadow:inset 0 0 220px 120px rgba(255,250,235,.95)}
 @keyframes vig{0%{opacity:1}100%{opacity:0}}
 #low{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(200,0,0,.55));opacity:0;transition:opacity .4s}
 </style>
@@ -35,6 +36,7 @@ button{cursor:pointer}
 <div id="low"></div>
 <canvas id="gunCanvas"></canvas>
 <canvas id="zonesCanvas"></canvas>
+<canvas id="fxCanvas"></canvas>
 <div id="vig"></div>
 
 <style>
@@ -62,6 +64,19 @@ body.tagging #hud>*:not(#xh){display:none!important}
 .side .tr{position:relative;width:5px;height:min(30vh,240px);border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
 .side .tr i{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:4px;transition:height .15s}
 #hpw{left:18px}
+.bars{display:flex;gap:4px;align-items:flex-end}
+.side .tr.ar{width:4px;background:rgba(80,150,255,.18)}
+.side .tr.ar i{background:#4f95f0}
+#arn{font-size:12px;color:#7fb6ff}
+#feed{position:absolute;top:calc(var(--st) + 56px);left:16px;display:flex;flex-direction:column;gap:2px;font-size:13px;text-shadow:0 1px 3px #000c;max-width:46vw}
+#feed div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .6s}
+#feed .mine{color:var(--gold)}
+#board{position:absolute;top:calc(var(--st) + 52px);right:18px;display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-size:12px;text-shadow:0 1px 3px #000c}
+#board .me{color:var(--gold)}#board .t0{color:#ff8080}#board .t1{color:#7fb6ff}
+#nade{position:absolute;left:24px;bottom:calc(var(--sb) + 124px);pointer-events:auto;width:54px;height:54px;border-radius:50%;background:rgba(0,0,0,.6);border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;touch-action:none}
+#nade svg{width:36px;height:auto}
+#nade b{position:absolute;right:-4px;bottom:-4px;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#111;font-size:13px;line-height:20px;text-align:center;padding:0 4px}
+#nade.empty{opacity:.4}
 #hpw.crit .tr i{background:var(--acc)}
 #amw{right:18px}
 #amw .tr{width:9px;background:repeating-linear-gradient(to top,rgba(255,255,255,.25) 0 5px,transparent 5px 8px)}
@@ -105,12 +120,13 @@ body.svggun #gun{display:block}
 .dn{position:absolute;transform:translate(-50%,-50%);font:700 30px Rajdhani,sans-serif;color:#fff;text-shadow:0 2px 6px #000b;animation:dn .75s ease-out forwards}
 .dn.hd{color:var(--gold);font-size:40px}
 @keyframes dn{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}100%{opacity:0;transform:translate(-50%,-170%) scale(1)}}
-.crate{position:absolute;left:0;top:0;width:96px;pointer-events:auto;display:flex;flex-direction:column;align-items:center;animation:bob 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px rgba(255,210,63,.75))}
+.crate{position:absolute;left:0;top:0;width:96px;pointer-events:auto;display:flex;flex-direction:column;align-items:center;animation:bob 1.2s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px var(--glow,rgba(255,210,63,.75)))}
 .crate svg{width:100%;height:auto}
-.crate b{white-space:nowrap;font:700 15px Rajdhani,sans-serif;color:var(--gold);text-shadow:0 1px 3px #000}
+.crate b{white-space:nowrap;font:700 15px Rajdhani,sans-serif;color:var(--pc,var(--gold));text-shadow:0 1px 3px #000}
 @keyframes bob{to{margin-top:-8px}}
 #arrow{position:absolute;left:0;top:0;display:none;font:700 13px Rajdhani,sans-serif;color:var(--gold);text-align:center;text-shadow:0 1px 3px #000}
 #arrow span{display:block;font-size:30px;line-height:1}
+#arrow em{font-style:normal}
 #ban{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);font-size:clamp(22px,7.6vw,34px);color:var(--acc);text-shadow:0 2px 10px #000c;white-space:nowrap;opacity:0}
 #ban.show{animation:ban 1.6s ease-out}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,-50%) scale(1.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
@@ -126,13 +142,16 @@ body.svggun #gun{display:block}
   </div>
   <div id="hint" class="r"></div>
   <div id="enemy"><span id="elab" class="r">Соперник</span> <span id="ehpn" class="r">500</span><div class="bar"><i id="ehp"></i></div></div>
-  <div id="hpw" class="side"><span id="hpn" class="n r">500</span><div class="tr"><i id="hpf" style="height:100%"></i></div></div>
+  <div id="hpw" class="side"><span id="hpn" class="n r">500</span><div class="bars"><div class="tr"><i id="hpf" style="height:100%"></i></div><div class="tr ar"><i id="arf" style="height:0%"></i></div></div><span id="arn" class="r"></span></div>
+  <div id="feed" class="r"></div>
+  <div id="board" class="r"></div>
+  <button id="nade" class="r" aria-label="Бросить гранату"><span id="nadeIcon"></span><b id="naden">1</b></button>
   <div id="amw" class="side"><span id="amn" class="n r">30</span><span id="ams" class="s r">/ 90</span><div class="tr"><i id="amf" style="height:100%"></i></div><span id="wname" class="r">АК-47</span><button id="reload" class="pil" aria-label="Перезарядка">↻</button><button id="wpn" class="pil" aria-label="Сменить оружие"></button></div>
   <div id="lowam" class="r">МАЛО ПАТРОНОВ</div>
   <div id="xh"><i></i><i></i><i></i><i></i><i></i></div>
   <div id="hm"><i></i><i></i><i></i><i></i></div>
   <div id="ban" class="r"></div>
-  <div id="arrow"><span>➜</span>патроны</div>
+  <div id="arrow"><span>➜</span><em id="arrowt">патроны</em></div>
   <div id="flash"></div>
   <div id="gun"><svg viewBox="0 0 240 300" aria-hidden="true">
     <defs><linearGradient id="gm" x1="0" x2="1"><stop offset="0" stop-color="#121417"/><stop offset=".48" stop-color="#3d434b"/><stop offset=".55" stop-color="#2a2e34"/><stop offset="1" stop-color="#0f1113"/></linearGradient><linearGradient id="gl2" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#30353c"/><stop offset="1" stop-color="#0b0c0e"/></linearGradient></defs>
@@ -149,6 +168,9 @@ body.svggun #gun{display:block}
 #tag.on{display:block}
 #tag h2{font:700 28px/1.1 Rajdhani,sans-serif;letter-spacing:.03em}
 #tag p{color:rgba(255,255,255,.8);font-size:14px;max-width:340px;margin:6px auto 0}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}
+.chips span{font:600 13px Inter,sans-serif;padding:4px 10px;border-radius:14px;background:rgba(255,255,255,.12)}
+.chips .cur{background:var(--acc)}.chips .done{background:rgba(80,200,120,.35)}
 #tag-sw{display:flex;justify-content:center;gap:8px;margin-top:10px;min-height:0}
 #tag-sw i{width:34px;height:34px;border-radius:10px;border:2px solid rgba(255,255,255,.8)}
 #tag-st{color:var(--gold);font-size:14px;min-height:21px;margin-top:8px}
@@ -156,12 +178,13 @@ body.svggun #gun{display:block}
 </style>
 <section id="tag">
   <h2 id="tag-h">Запомни соперника</h2>
-  <p>Наведи прицел на соперника так, чтобы были видны плечи и корпус, и нажми «Запомнить». Игра запомнит цвета его одежды и не будет засчитывать попадания по другим людям.</p>
+  <p id="tag-p">Наведи прицел на соперника так, чтобы были видны плечи и корпус, и нажми «Запомнить». Игра запомнит цвета его одежды и поймёт, в кого ты попал.</p>
+  <div id="tag-q" class="chips"></div>
   <div id="tag-sw"></div>
   <p id="tag-st" role="status"></p>
   <div class="col">
     <button id="b-tag" class="btn">Запомнить</button>
-    <button id="b-skip" class="btn ghost">Пропустить — цель любой человек</button>
+    <button id="b-skip" class="btn ghost">Пропустить</button>
   </div>
 </section>
 
@@ -180,6 +203,8 @@ h1 span{color:var(--acc)}
 .btn:disabled{opacity:.5}
 .btn:focus-visible,#code-in:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .join{display:flex;gap:10px}
+.field{height:50px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);text-align:center;font:600 17px Inter,sans-serif}
+.field::placeholder{color:rgba(255,255,255,.4)}
 #code-in{flex:1;height:54px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);text-align:center;font:700 24px Rajdhani,sans-serif;letter-spacing:.3em}
 #code-in::placeholder{letter-spacing:.05em;font-size:17px;color:rgba(255,255,255,.4)}
 .join .btn{width:120px}
@@ -191,11 +216,20 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
 #lobby{background:#0b0d10ee}
 .lab{color:var(--dim);font-size:14px}
 #code{font:700 84px/1 Rajdhani,sans-serif;letter-spacing:.12em;margin:6px 0 4px;color:#fff}
+#plist{width:min(100%,360px);display:flex;flex-direction:column;gap:8px;margin-top:18px}
+#plist button{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-size:16px;text-align:left}
+#plist i{width:12px;height:12px;border-radius:50%;background:#9aa0a6;flex:none}#plist .t0 i{background:#ff3b3b}#plist .t1 i{background:#3b8bff}
+#plist small{margin-left:auto;color:var(--dim);font-size:12px}
+.seg{display:flex;width:min(100%,360px);margin-top:14px;border-radius:12px;background:rgba(255,255,255,.07);padding:4px}
+.seg button{flex:1;min-height:44px;border-radius:9px;font-size:14px;font-weight:600;color:var(--dim)}
+.seg button.on{background:#fff;color:#111}
+.seg.ro{pointer-events:none}
 #lst{color:var(--gold);font-size:15px;text-align:center;margin-top:8px;max-width:320px}
 .dots::after{content:'';animation:dots 1.2s steps(4) infinite}
 @keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 #pm{background:rgba(5,6,8,.82)}
-#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:15;background:rgba(0,0,0,.25);overflow-y:auto}
+#ov{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;padding:calc(var(--st) + 24px) 22px calc(var(--sb) + 24px);z-index:15;background:rgba(0,0,0,.25);overflow-y:auto;touch-action:pan-y}
+#ov>:first-child{margin-top:auto}#ov>:last-child{margin-bottom:auto}
 #ov.on{display:flex}
 #ov.dark{background:rgba(6,7,9,.88)}
 .big{font:700 44px/1.05 Rajdhani,sans-serif;letter-spacing:.04em}
@@ -205,7 +239,14 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
 .res div{display:flex;flex-direction:column;align-items:center}
 .res b{font:700 40px/1 Rajdhani,sans-serif}
 .res span{font-size:13px;color:var(--dim)}
-#recbox{width:min(100%,360px);margin-top:14px}
+#recbox,.gbox{width:min(100%,360px);margin-top:14px}
+.gal{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}
+.gal img{height:150px;border-radius:10px;scroll-snap-align:start;flex:none}
+.gbox .row{display:flex;gap:10px;margin-top:10px}.gbox .btn{flex:1;min-height:48px;font-size:17px}
+.rt{width:min(100%,360px);border-collapse:collapse;margin:14px 0 4px;font-size:15px}
+.rt td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.1);text-align:left}
+.rt td:nth-child(n+3){text-align:right;font-family:Rajdhani,sans-serif;font-weight:700;font-size:18px}
+.rt tr.me td{color:var(--gold)}.rt .t0{color:#ff8080}.rt .t1{color:#7fb6ff}
 #recbox video{width:100%;max-height:34vh;border-radius:14px;background:#000;object-fit:contain}
 #recbox .row{display:flex;gap:10px;margin-top:10px}
 #recbox .btn{flex:1;min-height:48px;font-size:17px}
@@ -226,8 +267,9 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
     <text x="182" y="74" font-family="Rajdhani,sans-serif" font-weight="700" font-size="26" fill="#ffd23f">108</text>
   </svg></div>
   <h1>AR <span>ДУЭЛЬ</span></h1>
-  <p class="tag">Перестрелка в реальной комнате через камеру телефона. Автомат, пистолет, запись матча для Reels.</p>
+  <p class="tag">Перестрелка в реальной комнате через камеру телефона. До 4 игроков, автомат, пистолет, гранаты, запись боя для Reels.</p>
   <div class="col">
+    <input id="name-in" class="field" maxlength="14" placeholder="Твоё имя" autocomplete="nickname" aria-label="Твоё имя">
     <button id="b-host" class="btn">Создать комнату</button>
     <div class="join"><input id="code-in" inputmode="numeric" maxlength="4" placeholder="Код комнаты" autocomplete="off"><button id="b-join" class="btn ghost">Войти</button></div>
     <button id="b-solo" class="btn ghost">Тренировка одному</button>
@@ -236,24 +278,28 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
   <details>
     <summary>Как играть</summary>
     <ul>
-      <li>Один создаёт комнату, второй вводит 4-значный код.</li>
-      <li>Перед боем каждый наводит камеру на соперника и жмёт «Запомнить» — игра запоминает его одежду и не засчитывает попадания по другим людям.</li>
+      <li>Один создаёт комнату, остальные (до 4 человек) вводят 4-значный код. Хост выбирает режим: каждый сам за себя или команды.</li>
+      <li>Перед боем каждый по очереди наводит камеру на соперников и жмёт «Запомнить» — игра запоминает их одежду и понимает, в кого ты попал. Лучше, чтобы все были в разных цветах.</li>
       <li>Прицел жёлтый — ты на голове, красный — на корпусе или руках/ногах, серый — это не соперник.</li>
       <li>Урон АК-47: голова 108, корпус 36, руки и ноги 24. Пистолет: 84 / 28 / 18. Издалека урон меньше.</li>
       <li>Кнопка справа под патронами меняет автомат на пистолет. «Прицел» — стрельба через мушку, без разброса.</li>
       <li>REC сверху записывает бой с прицелом и цифрами урона — видео можно сразу отправить в Instagram или Telegram.</li>
-      <li>Кончились патроны — найди ящик на полу и нажми на него. Матч 3 минуты, побеждает тот, у кого больше убийств.</li>
+      <li>На полу появляются предметы: патроны, аптечка +150 HP, броня +100 и гранаты. Опусти телефон, найди и нажми.</li>
+      <li>Граната летит туда, куда смотрит прицел, и взрывается через секунду: до 160 урона всем рядом.</li>
+      <li>В момент убийства игра делает фото — все фото будут в итогах матча. Матч 3 минуты, побеждает тот, у кого больше убийств.</li>
     </ul>
   </details>
-  <p class="note">Прототип v2. Нужен интернет и https-ссылка. Играйте там, где нечего уронить и разбить.</p>
+  <p class="note">Прототип v3. Нужен интернет и https-ссылка. Играйте там, где нечего уронить и разбить.</p>
 </section>
 
 <section id="lobby" class="screen">
   <span class="lab">Код комнаты</span>
   <div id="code">····</div>
-  <span class="lab">Соперник вводит этот код у себя</span>
+  <span class="lab" id="lsub">Друзья вводят этот код у себя — до 4 игроков</span>
+  <div id="plist"></div>
+  <div id="modes" class="seg"><button data-m="ffa" class="on">Каждый сам за себя</button><button data-m="teams">Команды</button></div>
   <p id="lst" class="dots">Создаю комнату</p>
-  <div class="col"><button id="b-cancel" class="btn ghost">Отмена</button></div>
+  <div class="col"><button id="b-start" class="btn" disabled>Начать бой</button><button id="b-cancel" class="btn ghost">Выйти</button></div>
 </section>
 
 <section id="pm" class="screen">
@@ -269,6 +315,6 @@ details ul{margin:8px 0 0 18px;display:grid;gap:5px}
 
 <div id="ov"></div>
 
-<script type="module" src="js/main.js?v=2"></script>
+<script type="module" src="js/main.js?v=3"></script>
 </body>
 </html>

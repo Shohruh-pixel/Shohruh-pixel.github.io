@@ -9,18 +9,23 @@ const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, v: Math.min(a.v, b.v) });
 
 export function createVision(video, U) {
-  const V = { mode: null, people: [], target: null, avg: [140, 140, 140], lastT: 0, busy: false, sampleT: 0 };
-  let pl = null, coco = null;
+  const V = { mode: null, people: [], targets: {}, boxes: [], avg: [140, 140, 140], lastT: 0, busy: false, sampleT: 0, checker: 'none' };
+  let pl = null, coco = null, od = null, odT = 0, odEvery = 200, blindSince = 0, mpMod = null, mpFiles = null;
 
   V.load = async () => {
-    if (window.AR_FAKE_POSE) { pl = window.AR_FAKE_POSE; V.mode = 'pose'; return; }
+    if (window.AR_FAKE_POSE) { pl = window.AR_FAKE_POSE; V.mode = 'pose'; if (window.AR_FAKE_OBJ) { od = window.AR_FAKE_OBJ; V.checker = 'fake'; } return; }
     try {
       const mod = await import(U.mp + '/vision_bundle.mjs');
       const files = await mod.FilesetResolver.forVisionTasks(U.mp + '/wasm');
-      const o = d => ({ baseOptions: { modelAssetPath: U.poseModel, delegate: d }, runningMode: 'VIDEO', numPoses: 3, minPoseDetectionConfidence: 0.5, minPosePresenceConfidence: 0.5, minTrackingConfidence: 0.5 });
+      const o = d => ({ baseOptions: { modelAssetPath: U.poseModel, delegate: d }, runningMode: 'VIDEO', numPoses: 3, minPoseDetectionConfidence: 0.6, minPosePresenceConfidence: 0.6, minTrackingConfidence: 0.6 });
       try { pl = await mod.PoseLandmarker.createFromOptions(files, o('GPU')); }
       catch (e) { pl = await mod.PoseLandmarker.createFromOptions(files, o('CPU')); }
-      V.mode = 'pose';
+      V.mode = 'pose'; mpMod = mod; mpFiles = files;
+      // A second, independent opinion: a plain person detector with no tracking. Pose tracking can
+      // keep following a crumpled blanket it once took for a person; a hit only counts on someone
+      // both models see.
+      if (window.AR_FAKE_OBJ) { od = window.AR_FAKE_OBJ; V.checker = 'fake'; }
+      else { try { od = await makeOD('GPU'); V.checker = 'GPU'; } catch (e) { try { od = await makeOD('CPU'); V.checker = 'CPU'; odEvery = 400; } catch (e2) { od = null; V.checker = 'none'; } } }
       return;
     } catch (e) { console.warn('pose unavailable, falling back to boxes', e); }
     await loadJS(U.tf); await loadJS(U.coco);
@@ -36,11 +41,25 @@ export function createVision(video, U) {
     if (V.mode === 'pose') {
       V.lastT = t;
       let r; try { r = pl.detectForVideo(video, t); } catch (e) { V.err = String(e); return; }
-      V.people = track((r.landmarks || []).map(lm => fromPose(lm, vw, vh)));
+      V.people = track((r.landmarks || []).map(lm => fromPose(lm, vw, vh)).filter(Boolean));
+      if (od && t - odT >= odEvery) {
+        odT = t;
+        try {
+          const o = od.detectForVideo(video, t);
+          V.boxes = (o.detections || []).filter(d => d.categories && d.categories[0] && d.categories[0].categoryName === 'person' && d.categories[0].score >= 0.4)
+            .map(d => ({ x: d.boundingBox.originX, y: d.boundingBox.originY, w: d.boundingBox.width, h: d.boundingBox.height }));
+          for (const p of V.people) if (boxHas(p)) p.verT = t;
+          // A detector that never sees anyone while the pose model sees a steady person for 5 s is
+          // probably broken on this GPU: rebuild it on the CPU once.
+          const steady = V.people.some(p => p.age > 30);
+          if (V.checker === 'GPU' && steady && !V.boxes.length) { blindSince = blindSince || t; if (t - blindSince > 5000) switchCPU(); } else blindSince = 0;
+        } catch (e) { V.err = String(e); }
+      }
+      for (const p of V.people) p.ok = od ? t - (p.verT || -1e9) < 900 : p.age >= 4 && p.plausible;
     } else if (V.mode === 'box' && !V.busy) {
       V.busy = true; V.lastT = t;
       coco.detect(video, 6, 0.5).then(p => { V.people = track(p.filter(o => o.class === 'person').map(o => fromBox(o.bbox, vw, vh))); })
-        .catch(() => {}).finally(() => { V.busy = false; });
+        .catch(() => {}).finally(() => { V.busy = false; for (const p of V.people) p.ok = true; });
     }
     if (t - V.sampleT > 150) sample(t);
   };
@@ -50,10 +69,24 @@ export function createVision(video, U) {
     for (const p of next) {
       let best = null, bd = Infinity;
       for (const q of V.people) { const d = Math.hypot(p.cx - q.cx, p.cy - q.cy); if (d < bd) { bd = d; best = q; } }
-      if (best && bd < Math.max(p.S, 40) * 1.6) { p.sim = best.sim; p.sig = best.sig; p.isOpp = best.isOpp; }
+      if (best && bd < Math.max(p.S, 40) * 1.6) { p.sims = best.sims; p.sig = best.sig; p.who = best.who; p.verT = best.verT; p.age = (best.age || 0) + 1; p.ok = best.ok; }
+      else p.age = 1;
     }
-    if (!V.target) for (const p of next) p.isOpp = true;
     return next;
+  }
+
+  async function makeOD(delegate) {
+    return mpMod.ObjectDetector.createFromOptions(mpFiles, { baseOptions: { modelAssetPath: U.objModel, delegate }, runningMode: 'VIDEO', scoreThreshold: 0.35, maxResults: 6, categoryAllowlist: ['person'] });
+  }
+  async function switchCPU() {
+    if (V.checker !== 'GPU') return; V.checker = 'switching';
+    try { const n = await makeOD('CPU'); try { od.close(); } catch (e) {} od = n; V.checker = 'CPU'; odEvery = 400; }
+    catch (e) { V.checker = 'GPU'; }
+    blindSince = 0;
+  }
+  function boxHas(p) {
+    const c = V.center(p);
+    return V.boxes.some(b => { const mx = b.w * 0.12, my = b.h * 0.12; return c.x > b.x - mx && c.x < b.x + b.w + mx && c.y > b.y - my && c.y < b.y + b.h + my; });
   }
 
   /* ---------- people as hit zones ---------- */
@@ -61,6 +94,9 @@ export function createVision(video, U) {
     const P = lm.map(l => ({ x: l.x * vw, y: l.y * vh, v: l.visibility ?? 1 }));
     const face = [0, 2, 5, 7, 8].map(i => P[i]).filter(vis);
     const ls = P[11], rs = P[12], lh = P[23], rh = P[24];
+    // a person needs a convincing head or shoulders, and a head that sits above the shoulders
+    const strong = [0, 7, 8, 11, 12].filter(i => P[i].v > 0.65).length;
+    if (strong < 2) return null;
     const shoulders = vis(ls) && vis(rs);
     const ears = vis(P[7]) && vis(P[8]) ? dist(P[7], P[8]) : 0;
     let sw = shoulders ? dist(ls, rs) : ears * 2.3;
@@ -95,10 +131,12 @@ export function createVision(video, U) {
     person.box = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
     person.cx = (x0 + x1) / 2; person.cy = (y0 + y1) / 2;
     person.k = Math.max(0.34, Math.min(1, S / (0.16 * Math.min(vw, vh))));
+    const sm = vis(ls) && vis(rs) ? mid(ls, rs) : null;
+    person.plausible = !(sm && person.head && person.head.y > sm.y + S * 0.3) && S > Math.min(vw, vh) * 0.025;
     return person;
   }
   function fromBox([x, y, w, h], vw, vh) {
-    return { kind: 'box', box: { x, y, w, h }, cx: x + w / 2, cy: y + h / 2, S: w * 0.6, k: h < vh * 0.3 ? 0.34 : 1, limbs: [] };
+    return { ok: true, kind: 'box', box: { x, y, w, h }, cx: x + w / 2, cy: y + h / 2, S: w * 0.6, k: h < vh * 0.3 ? 0.34 : 1, limbs: [] };
   }
 
   const segDist = (p, a, b) => { const dx = b.x - a.x, dy = b.y - a.y; const L = dx * dx + dy * dy || 1; let t = ((p.x - a.x) * dx + (p.y - a.y) * dy) / L; t = Math.max(0, Math.min(1, t)); return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy); };
@@ -112,13 +150,16 @@ export function createVision(video, U) {
     for (const l of p.limbs) if (segDist(pt, l.a, l.b) <= l.r) return 'limb';
     return null;
   }
-  // The person in front (largest on screen) whose zone contains the point. If that person is not the
-  // tagged opponent the shot is blocked: a bystander standing in the way soaks it up.
+  // The person in front (largest on screen) whose zone contains the point. Who that person is gets
+  // decided by the caller from p.who: someone nobody tagged soaks the shot up.
   V.probe = (x, y) => {
     let best = null;
-    for (const p of V.people) { const z = zoneAt(p, x, y); if (z && (!best || p.S > best.p.S)) best = { zone: z, p }; }
-    if (best) best.opp = !V.target || !!best.p.isOpp;
+    for (const p of V.people) { if (!p.ok) continue; const z = zoneAt(p, x, y); if (z && (!best || p.S > best.p.S)) best = { zone: z, p }; }
     return best;
+  };
+  V.center = p => {
+    if (p.torso) return { x: p.torso.reduce((s, q) => s + q.x, 0) / 4, y: p.torso.reduce((s, q) => s + q.y, 0) / 4 };
+    return { x: p.cx, y: p.cy };
   };
 
   /* ---------- clothing colours ---------- */
@@ -180,32 +221,36 @@ export function createVision(video, U) {
     let r = 0, g = 0, b = 0, n = 0;
     for (let i = 0; i < img.length; i += 4 * 29) { r += img[i]; g += img[i + 1]; b += img[i + 2]; n++; }
     V.avg = [r / n, g / n, b / n];
+    const ids = Object.keys(V.targets);
     for (const p of V.people) {
       p.sig = signature(p);
-      if (V.target) { const s = similarity(V.target, p.sig); if (s != null) p.sim = p.sim == null ? s : p.sim * 0.55 + s * 0.45; }
+      if (!ids.length) continue;
+      p.sims = p.sims || {};
+      for (const id of ids) { const s = similarity(V.targets[id], p.sig); if (s != null) p.sims[id] = p.sims[id] == null ? s : p.sims[id] * 0.55 + s * 0.45; }
     }
-    if (V.target) {
-      // only the best match can be the opponent, and only if it is a convincing one
-      let best = null;
-      for (const p of V.people) { p.isOpp = false; if (p.sim != null && (!best || p.sim > best.sim)) best = p; }
-      if (best && best.sim >= 0.45) best.isOpp = true;
-    }
+    // each remembered player goes to at most one person in view, best matches first, convincing ones only
+    for (const p of V.people) p.who = null;
+    const pairs = [];
+    for (const p of V.people) for (const id of ids) if (p.sims && p.sims[id] != null) pairs.push([p.sims[id], p, id]);
+    pairs.sort((a, b) => b[0] - a[0]);
+    const used = new Set();
+    for (const [s, p, id] of pairs) { if (s < 0.45) break; if (p.who || used.has(id)) continue; p.who = id; used.add(id); }
   }
 
   // Remember whoever is under the crosshair (or the person nearest to it) as the opponent.
-  V.capture = (x, y) => {
+  V.capture = (x, y, id) => {
     if (!grab()) return null;
     const hit = V.probe(x, y);
     let p = hit ? hit.p : null;
-    if (!p) { let bd = Infinity; for (const q of V.people) { const d = Math.hypot(q.cx - x, q.cy - y); if (d < bd) { bd = d; p = q; } } }
+    if (!p) { let bd = Infinity; for (const q of V.people) { if (!q.ok) continue; const d = Math.hypot(q.cx - x, q.cy - y); if (d < bd) { bd = d; p = q; } } }
     if (!p) return null;
     const sig = signature(p);
     if (sig.tn < 8) return null;
-    V.target = sig;
-    for (const q of V.people) { q.sim = q === p ? 1 : null; q.isOpp = q === p; }
+    V.targets[id] = sig;
+    p.sims = Object.assign(p.sims || {}, { [id]: 1 }); p.who = id;
     return { swatches: swatches(sig) };
   };
-  V.clearTarget = () => { V.target = null; for (const p of V.people) p.isOpp = true; };
+  V.clearTargets = () => { V.targets = {}; for (const p of V.people) { p.sims = null; p.who = null; } };
 
   function swatches(sig) {
     const idx = [...sig.t.keys()].sort((a, b) => sig.t[b] - sig.t[a]).filter(i => sig.t[i] > 0).slice(0, 3);
@@ -217,9 +262,11 @@ export function createVision(video, U) {
   }
 
   /* ---------- debug overlay ---------- */
-  V.drawDebug = (ctx, map, scale) => {
+  V.drawDebug = (ctx, map, scale, label) => {
     for (const p of V.people) {
-      const col = V.target ? (p.isOpp ? '#ff3b3b' : '#9aa0a6') : '#ff3b3b';
+      const L = p.ok ? label(p) : { enemy: false, text: 'НЕ ПОДТВЕРЖДЁН' };
+      const col = !p.ok ? '#6b6f75' : L.enemy ? '#ff3b3b' : '#9aa0a6';
+      ctx.setLineDash(p.ok ? [] : [6, 5]);
       ctx.lineWidth = 2; ctx.strokeStyle = col; ctx.fillStyle = col + '33';
       if (p.kind === 'box') { const a = map(p.box.x, p.box.y); ctx.strokeRect(a.x, a.y, p.box.w * scale, p.box.h * scale); }
       if (p.torso) { ctx.beginPath(); p.torso.forEach((q, i) => { const a = map(q.x, q.y); i ? ctx.lineTo(a.x, a.y) : ctx.moveTo(a.x, a.y); }); ctx.closePath(); ctx.fill(); ctx.stroke(); }
@@ -228,7 +275,7 @@ export function createVision(video, U) {
       if (p.head) { const a = map(p.head.x, p.head.y); ctx.lineWidth = 2; ctx.strokeStyle = '#ffd23f'; ctx.fillStyle = '#ffd23f33'; ctx.beginPath(); ctx.arc(a.x, a.y, p.head.r * scale, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
       const a = map(p.box.x, p.box.y);
       ctx.font = '700 13px Rajdhani, sans-serif'; ctx.fillStyle = col;
-      ctx.fillText(V.target ? (p.isOpp ? 'СОПЕРНИК ' : 'НЕ ЦЕЛЬ ') + (p.sim != null ? Math.round(p.sim * 100) + '%' : '') : 'ЦЕЛЬ', a.x, a.y - 6);
+      ctx.fillText(L.text, a.x, a.y - 6);
     }
   };
 
