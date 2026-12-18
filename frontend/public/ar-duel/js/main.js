@@ -1,6 +1,6 @@
-import { createVision } from './vision.js?v=3';
-import { createRecorder, drawScene, drawKillPhoto } from './recorder.js?v=3';
-import { PICK, img } from './art.js?v=3';
+import { createVision } from './vision.js?v=4';
+import { createRecorder, drawScene, drawKillPhoto } from './recorder.js?v=4';
+import { PICK, img } from './art.js?v=4';
 
 const $ = id => document.getElementById(id);
 const Q = new URLSearchParams(location.search);
@@ -88,19 +88,61 @@ function resolveWho(p) {
   return null;
 }
 
-/* ---------- sound (synthesized, also fed to the recorder) ---------- */
-let ac = null, noise = null, out = null, recDest = null;
+/* ---------- sound: real recordings for the guns, synthesized UI blips; all fed to the recorder ---------- */
+let ac = null, noise = null, out = null, recDest = null, room = null;
+// Recorded samples (see "Звуки" in the menu for credits). Each name is a group of takes; a random take is
+// played each time so automatic fire does not sound like one looped file.
+const SFX_FILES = { ak: 4, pistol: 3, click: 3, mag: 2, shell: 3, lock: 1, boom: 1 };
+const sampBytes = {}, samp = {};
+for (const [k, n] of Object.entries(SFX_FILES)) for (let i = 1; i <= n; i++) {
+  const name = n > 1 ? k + i : k;
+  sampBytes[name] = fetch(`sfx/${name}.mp3?v=4`).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null);
+}
+function decodeAll() {
+  for (const [name, p] of Object.entries(sampBytes)) p.then(buf => {
+    if (!buf || samp[name]) return;
+    const done = b => { samp[name] = b; };
+    try { const r = ac.decodeAudioData(buf.slice(0), done, () => {}); if (r && r.catch) r.catch(() => {}); } catch (e) {}
+  });
+}
+// Small-room impulse response, so shots get the short slap of the walls around the players.
+function roomIR(sec, decay) {
+  const n = Math.floor(ac.sampleRate * sec), b = ac.createBuffer(2, n, ac.sampleRate);
+  for (let c = 0; c < 2; c++) { const d = b.getChannelData(c); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, decay) * (i < ac.sampleRate * 0.004 ? 0.3 : 1); }
+  return b;
+}
 function initAudio() {
   try {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)();
       noise = ac.createBuffer(1, ac.sampleRate * 1.2, ac.sampleRate);
       const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-      out = ac.createGain(); out.connect(ac.destination);
-      try { recDest = ac.createMediaStreamDestination(); out.connect(recDest); } catch (e) { recDest = null; }
+      // master: limiter so overlapping full-auto shots do not clip the phone speaker
+      const lim = ac.createDynamicsCompressor();
+      lim.threshold.value = -10; lim.knee.value = 6; lim.ratio.value = 12; lim.attack.value = 0.002; lim.release.value = 0.12;
+      out = ac.createGain(); out.gain.value = 0.9; out.connect(lim); lim.connect(ac.destination);
+      try { recDest = ac.createMediaStreamDestination(); lim.connect(recDest); } catch (e) { recDest = null; }
+      try { room = ac.createConvolver(); room.buffer = roomIR(0.9, 3.2); const wet = ac.createGain(); wet.gain.value = 0.32; room.connect(wet).connect(out); } catch (e) { room = null; }
+      decodeAll();
     }
     ac.resume();
   } catch (e) {}
+}
+// Play one take of a sample group. Returns false if it is not loaded yet (caller falls back to synthesis).
+function play(group, o = {}) {
+  if (!ac || !sound) return true;
+  const n = SFX_FILES[group] || 0;
+  const name = n > 1 ? group + (1 + Math.floor(Math.random() * n)) : group;
+  const b = samp[name]; if (!b) return false;
+  const t = ac.currentTime + (o.delay || 0), s = ac.createBufferSource(), g = ac.createGain();
+  s.buffer = b; s.playbackRate.value = (o.rate || 1) * (1 + ((o.jitter ?? 0.04) * (Math.random() * 2 - 1)));
+  g.gain.value = (o.vol ?? 1) * (0.92 + Math.random() * 0.16);
+  let node = s;
+  if (o.lp) { const f = ac.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = o.lp; node.connect(f); node = f; }
+  node.connect(g); g.connect(out);
+  if (room && o.wet) { const w = ac.createGain(); w.gain.value = o.wet; g.connect(w).connect(room); }
+  s.start(t);
+  return true;
 }
 function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
 function tone(f1, f2, dur, type = 'sine', vol = 0.2, delay = 0) {
@@ -115,27 +157,42 @@ function burst(c1, c2, dur, vol, delay = 0, type = 'lowpass') {
 }
 const sfx = {
   shot(w) {
-    if (w === 'pistol') { burst(5200, 600, 0.11, 0.8); tone(260, 70, 0.09, 'sine', 0.45); burst(2500, 800, 0.05, 0.2, 0.02, 'bandpass'); }
-    else { burst(3400, 260, 0.2, 0.95); tone(130, 40, 0.14, 'sine', 0.6); burst(900, 200, 0.25, 0.25, 0.03); }
+    if (w === 'pistol') {
+      if (!play('pistol', { vol: 1, wet: 0.5, jitter: 0.03 })) { burst(5200, 600, 0.11, 0.8); tone(260, 70, 0.09, 'sine', 0.45); burst(2500, 800, 0.05, 0.2, 0.02, 'bandpass'); }
+      else tone(120, 45, 0.1, 'sine', 0.35); // body thump the phone speaker can still carry
+      play('shell', { vol: 0.32, delay: 0.42 + Math.random() * 0.25, rate: 1.25, jitter: 0.12 });
+    } else {
+      if (!play('ak', { vol: 1, wet: 0.55, jitter: 0.035 })) { burst(3400, 260, 0.2, 0.95); tone(130, 40, 0.14, 'sine', 0.6); burst(900, 200, 0.25, 0.25, 0.03); }
+      else tone(95, 38, 0.12, 'sine', 0.4);
+      if (Math.random() < 0.55) play('shell', { vol: 0.26, delay: 0.38 + Math.random() * 0.35, jitter: 0.15 });
+    }
   },
-  empty() { tone(1100, 900, 0.03, 'square', 0.12); },
+  empty() { if (!play('click', { vol: 0.9, rate: 1.15 })) tone(1100, 900, 0.03, 'square', 0.12); },
   hit() { tone(1500, 1400, 0.05, 'square', 0.12); },
   head() { tone(1900, 1800, 0.07, 'square', 0.16); tone(2600, 2500, 0.06, 'square', 0.08, 0.01); },
   hurt() { tone(170, 55, 0.28, 'sawtooth', 0.28); burst(900, 120, 0.22, 0.5); },
-  clank() { tone(900, 700, 0.06, 'triangle', 0.25); burst(4000, 1500, 0.08, 0.3, 0, 'highpass'); },
+  clank() { if (!play('shell', { vol: 0.7, rate: 0.7 })) { tone(900, 700, 0.06, 'triangle', 0.25); burst(4000, 1500, 0.08, 0.3, 0, 'highpass'); } },
   reload(ms, empty) {
-    const s = ms / 1000;
-    tone(700, 600, 0.04, 'square', 0.12, s * 0.2); burst(2000, 800, 0.05, 0.25, s * 0.22, 'bandpass');
-    tone(500, 420, 0.05, 'square', 0.14, s * 0.62); burst(2600, 900, 0.06, 0.3, s * 0.66, 'bandpass');
-    if (empty) { tone(900, 800, 0.04, 'square', 0.14, s * 0.78); burst(3000, 1200, 0.07, 0.3, s * 0.84, 'bandpass'); }
+    const s = ms / 1000, pistol = S.w === 'pistol';
+    // mag release + old mag out, new mag seated, then (if it was empty) the bolt / slide is racked
+    const ok = play('click', { vol: 0.9, delay: s * 0.16, rate: pistol ? 1.2 : 1 }) &&
+      play('mag', { vol: 0.95, delay: s * 0.22, rate: pistol ? 1.25 : 0.95 }) &&
+      play('mag', { vol: 1, delay: s * 0.62, rate: pistol ? 1.3 : 1.05 }) &&
+      play('click', { vol: 1, delay: s * 0.68, rate: pistol ? 1.1 : 0.9 });
+    if (ok && empty) { play('lock', { vol: 0.55, delay: s * 0.8, rate: pistol ? 1.2 : 0.95, lp: 5000 }); play('click', { vol: 0.9, delay: s * 0.86, rate: pistol ? 1.25 : 0.85 }); }
+    if (!ok) {
+      tone(700, 600, 0.04, 'square', 0.12, s * 0.2); burst(2000, 800, 0.05, 0.25, s * 0.22, 'bandpass');
+      tone(500, 420, 0.05, 'square', 0.14, s * 0.62); burst(2600, 900, 0.06, 0.3, s * 0.66, 'bandpass');
+      if (empty) { tone(900, 800, 0.04, 'square', 0.14, s * 0.78); burst(3000, 1200, 0.07, 0.3, s * 0.84, 'bandpass'); }
+    }
   },
-  swap() { burst(1800, 600, 0.08, 0.2, 0, 'bandpass'); burst(2400, 900, 0.06, 0.22, 0.28, 'bandpass'); },
+  swap() { if (!(play('mag', { vol: 0.5, rate: 1.4 }) && play('click', { vol: 0.8, delay: 0.3 }))) { burst(1800, 600, 0.08, 0.2, 0, 'bandpass'); burst(2400, 900, 0.06, 0.22, 0.28, 'bandpass'); } },
   pick() { tone(660, 660, 0.08, 'triangle', 0.25); tone(990, 990, 0.12, 'triangle', 0.25, 0.09); },
   heal() { tone(520, 780, 0.25, 'sine', 0.25); tone(780, 1170, 0.3, 'sine', 0.18, 0.12); },
-  armor() { burst(3000, 900, 0.12, 0.3, 0, 'bandpass'); tone(330, 330, 0.18, 'triangle', 0.25, 0.05); },
-  pin() { tone(2200, 1800, 0.04, 'square', 0.12); burst(5000, 2000, 0.06, 0.2, 0.05, 'highpass'); },
+  armor() { if (!play('mag', { vol: 0.7, rate: 0.8 })) burst(3000, 900, 0.12, 0.3, 0, 'bandpass'); tone(330, 330, 0.18, 'triangle', 0.18, 0.05); },
+  pin() { if (!(play('click', { vol: 0.8, rate: 1.6 }) && play('shell', { vol: 0.45, delay: 0.05, rate: 1.5 }))) { tone(2200, 1800, 0.04, 'square', 0.12); burst(5000, 2000, 0.06, 0.2, 0.05, 'highpass'); } },
   whoosh() { burst(600, 2400, 0.5, 0.25, 0, 'bandpass'); },
-  boom() { burst(6000, 70, 1.2, 1.0); tone(70, 28, 0.9, 'sine', 0.9); burst(1200, 200, 0.6, 0.4, 0.05); },
+  boom() { if (!play('boom', { vol: 1, wet: 0.4, jitter: 0.05 })) burst(6000, 70, 1.2, 1.0); tone(70, 28, 0.9, 'sine', 0.8); },
   beep(hi) { tone(hi ? 1320 : 880, hi ? 1320 : 880, hi ? 0.35 : 0.12, 'triangle', 0.25); },
   kill() { tone(520, 520, 0.1, 'triangle', 0.3); tone(780, 780, 0.1, 'triangle', 0.3, 0.11); tone(1040, 1040, 0.22, 'triangle', 0.3, 0.22); },
   shutter() { burst(7000, 3000, 0.05, 0.25, 0, 'highpass'); burst(7000, 3000, 0.05, 0.2, 0.08, 'highpass'); }
@@ -189,7 +246,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden && S.
 async function initGun() {
   if (vmTried) return; vmTried = true;
   try {
-    const { createViewmodel } = await import('./weapons.js?v=3');
+    const { createViewmodel } = await import('./weapons.js?v=4');
     vm = await createViewmodel($('gunCanvas'), U.three);
     vm.setVisible(false);
   } catch (e) { console.warn('3D gun unavailable', e); vm = null; document.body.classList.add('svggun'); }
@@ -258,7 +315,8 @@ function hitPlayer(who, d, zone, w) {
       hpOf.dummy = MAXHP;
     }
   } else {
-    if ((hpOf[who] ?? MAXHP) + (arOf[who] ?? 0) - d <= 0) queuePhoto(who, zone, w, d, false);
+    const hp = hpOf[who] ?? MAXHP;
+    if (hp > 0 && hp + (arOf[who] ?? 0) - d <= 0 && !(pending[who] && performance.now() - pending[who].t < 4000)) queuePhoto(who, zone, w, d, false);
     netSend({ t: 'hit', to: who, d, z: zone, w });
   }
   updHud(); renderBoard();
@@ -448,7 +506,7 @@ function applyHp(m) {
     if (m.by === me.id) {
       const n = nameOf(m.id).toUpperCase();
       banner(m.z === 'head' ? `ХЕДШОТ! ${n} ВЫБЫЛ` : `${n} ВЫБЫЛ`); sfx.kill(); buzz(120);
-      confirmPhoto(m.id);
+      confirmPhoto(m.id, m.z, m.w);
     }
   }
   updHud(); renderBoard();
@@ -475,18 +533,25 @@ function makePhoto(t) {
   const cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
   const now = new Date(), p2 = x => String(x).padStart(2, '0');
   // the solo kill is already counted when the photo is taken, a network kill is not yet
-  const k = myScore().k + (q.solo ? 0 : 1), dd = myScore().d;
+  const k = myScore().k + (q.solo || q.late ? 0 : 1), dd = myScore().d;
   drawKillPhoto(cv.getContext('2d'), cw, ch, snapshot(t), {
     zone: q.zone, d: q.d,
-    line: `${nameOf(q.who)} · ${q.w === 'nade' ? 'Граната' : WPN[q.w].name} · ${q.d} урона`,
+    line: `${nameOf(q.who)} · ${q.w === 'nade' ? 'Граната' : (WPN[q.w] || WPN.ak).name}${q.d ? ` · ${q.d} урона` : ''}`,
     score: `${me.name}  ${k} : ${dd}`,
     when: `${p2(now.getDate())}.${p2(now.getMonth() + 1)}.${now.getFullYear()} ${p2(now.getHours())}:${p2(now.getMinutes())}`
   });
-  const entry = { who: q.who, zone: q.zone, t: q.t, ok: q.solo, blob: null, url: null };
+  const entry = { who: q.who, zone: q.zone, t: q.t, ok: q.solo || !!q.late, blob: null, url: null };
   pending[q.who] = entry;
   cv.toBlob(b => { entry.blob = b; entry.url = URL.createObjectURL(b); settle(entry); }, 'image/jpeg', 0.9);
 }
-function confirmPhoto(who) { const e = pending[who]; if (e && performance.now() - e.t < 4000) { e.ok = true; settle(e); } }
+function confirmPhoto(who, zone, w) {
+  const e = pending[who];
+  if (e && performance.now() - e.t < 4000) { e.ok = true; settle(e); return; }
+  // the confirmation beat the photo to the next frame: it is taken as an already-confirmed kill
+  if (photoReq && photoReq.who === who) { photoReq.late = true; return; }
+  // the lethal shot was not predicted (our copy of their HP lagged behind the network): take the photo now
+  if (!photoReq) { queuePhoto(who, zone || 'body', w || S.w, 0, false); photoReq.late = true; }
+}
 function settle(e) {
   if (!e.ok || !e.blob || e.done) return;
   e.done = true; photos.push(e); if (pending[e.who] === e) delete pending[e.who];
@@ -858,6 +923,7 @@ function frame(t) {
   if (vm) {
     vm.setVisible((play || S.state === 'count') && !S.dead);
     if (t - lightT > 300) { lightT = t; vm.setLight(V.avg); }
+    if (vm.setEnvFromVideo) vm.setEnvFromVideo(cam, t);
     vm.update(t, look); vm.render();
   } else svgGun(t, W, H, play);
   drawFx(t, W, H);
@@ -945,4 +1011,4 @@ addEventListener('keydown', e => {
 addEventListener('keyup', e => { if (e.code === 'Space') stopFire(); });
 document.addEventListener('contextmenu', e => e.preventDefault());
 loadName(); updHud();
-window.ARDuel = { drawFx, grenades, S, V, R, NET, me, get players() { return players; }, score, hpOf, onMsg, takeHit, get vm() { return vm; }, switchWeapon, toggleRec, doTag, throwNade, spawnPick, take: () => picks[0] && take(picks[0]), get photos() { return photos; }, endMatch };
+window.ARDuel = { sfxLoaded: () => Object.keys(samp), drawFx, grenades, S, V, R, NET, me, get players() { return players; }, score, hpOf, onMsg, takeHit, get vm() { return vm; }, switchWeapon, toggleRec, doTag, throwNade, spawnPick, take: () => picks[0] && take(picks[0]), get photos() { return photos; }, endMatch };

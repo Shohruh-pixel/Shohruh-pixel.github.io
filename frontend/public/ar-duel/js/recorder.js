@@ -2,7 +2,7 @@
 // of the HUD are drawn into one canvas, which MediaRecorder turns into a video together with the
 // game's sounds. The HUD is redrawn here rather than captured, because a browser cannot record its
 // own DOM.
-import { PICK, img } from './art.js?v=3';
+import { PICK, img } from './art.js?v=4';
 
 export function createRecorder() {
   const R = {
